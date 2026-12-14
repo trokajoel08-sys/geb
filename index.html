@@ -136,16 +136,6 @@ p{margin:0}
 .status-line{display:flex;align-items:center;gap:12px}
 .status-title{font-weight:600;font-stretch:112%;font-size:clamp(1.4rem,2.4vw,1.75rem);line-height:1.15}
 .status-sub{font-size:1rem;color:var(--blue-ink)}
-.dayline{margin-top:16px;position:relative}
-.dl-track{position:relative;height:8px;background:rgba(255,255,255,.16);border-radius:2px}
-.dl-open{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.88);border-radius:2px}
-.status[data-weekend="true"] .dl-open{background:rgba(255,255,255,.32)}
-.dl-now{position:absolute;top:-6px;width:2px;height:20px;background:var(--tab);transform:translateX(-1px)}
-.dl-now[hidden]{display:none}
-.dl-ticks{position:relative;height:16px;margin-top:8px;font-size:.78rem;color:var(--blue-ink)}
-.dl-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-.dl-ticks span:first-child{transform:none}
-.dl-ticks span:last-child{transform:translateX(-100%)}
 .plate-rows{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:.98rem;border-top:1px solid rgba(255,255,255,.25);padding-top:16px}
 .plate-rows dt{font-weight:700;font-stretch:112%}
 .plate-rows dd{margin:0;color:var(--blue-ink)}
@@ -268,22 +258,24 @@ section.sec{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--ink)}
 .visit-grid{display:grid;gap:clamp(32px,5vw,56px)}
 @media (min-width:980px){.visit-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .week{width:100%;border-collapse:collapse;font-size:1.02rem;border-top:2px solid #fff}
-.week th,.week td{text-align:left;padding:12px 8px 12px 0;border-bottom:1px solid rgba(255,255,255,.25);font-weight:500}
-.week th{font-weight:700;font-stretch:112%;width:38%}
+.week th,.week td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid rgba(255,255,255,.25);font-weight:500}
+.week th{font-weight:700;font-stretch:112%;width:32%}
 .week td{color:var(--blue-ink)}
 .week tr.today th,.week tr.today td{color:var(--tab)}
-.week tr.today th::after{content:" · oggi";font-weight:500}
-.visit .status{margin-bottom:22px}
+.visit .status{margin-bottom:16px}
 .map{position:relative;border:1px solid rgba(255,255,255,.5);background:var(--blue-deep);aspect-ratio:4/3;width:100%}
-@media (min-width:980px){.map{aspect-ratio:auto;height:100%;min-height:480px}}
+@media (min-width:980px){.map{aspect-ratio:auto;height:100%;min-height:400px}}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;filter:grayscale(.25) contrast(1.05)}
 .map-fallback{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:24px;color:var(--blue-ink)}
 .map-fallback strong{color:#fff;font-stretch:118%;font-size:1.3rem}
-.visit-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.visit-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.visit-actions .btn{padding-inline:16px}
+.copy-link{background:none;border:0;padding:8px 4px;color:#fff;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.visit-actions{align-items:center}
 .addr-w{font-size:1.15rem;line-height:1.4;margin-top:16px}
 .addr-w strong{font-stretch:118%;font-weight:800;font-size:1.4rem;display:block}
 .addr-w span{color:var(--blue-ink)}
-.notes{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:8px;color:var(--blue-ink);font-size:.95rem}
+.notes{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px;color:var(--blue-ink);font-size:.95rem}
 .notes li{display:flex;gap:8px;align-items:flex-start}
 .notes svg{width:16px;height:16px;flex:none;margin-top:4px;color:#fff}
 
@@ -379,10 +371,6 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
           <div class="status" id="hero-status" data-status>
             <div class="status-line"><span class="status-title" data-status-text>Orari di apertura</span></div>
             <p class="status-sub" data-status-sub>Lunedì–venerdì</p>
-            <div class="dayline" aria-hidden="true">
-              <div class="dl-track"><span class="dl-open" style="left:4.55%;width:40.91%"></span><span class="dl-open" style="left:61.36%;width:36.36%"></span><span class="dl-now" hidden></span></div>
-              <div class="dl-ticks"><span style="left:4.55%">7:30</span><span style="left:45.45%">12:00</span><span style="left:61.36%">13:45</span><span style="left:97.73%">17:45</span></div>
-            </div>
           </div>
           <dl class="plate-rows">
             <dt>Lun – Ven</dt><dd>7:30 – 12:00 · 13:45 – 17:45</dd>
@@ -649,23 +637,15 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
   <section class="sec visit" id="orari" aria-labelledby="h-orari">
     <div class="wrap visit-grid">
       <div>
-        <h2 class="display" id="h-orari" style="margin-bottom:28px">Orari e indirizzo</h2>
+        <h2 class="display" id="h-orari" style="margin-bottom:20px">Orari e indirizzo</h2>
         <div class="status" data-status>
             <div class="status-line"><span class="status-title" data-status-text>Orari di apertura</span></div>
             <p class="status-sub" data-status-sub>Lunedì–venerdì</p>
-            <div class="dayline" aria-hidden="true">
-              <div class="dl-track"><span class="dl-open" style="left:4.55%;width:40.91%"></span><span class="dl-open" style="left:61.36%;width:36.36%"></span><span class="dl-now" hidden></span></div>
-              <div class="dl-ticks"><span style="left:4.55%">7:30</span><span style="left:45.45%">12:00</span><span style="left:61.36%">13:45</span><span style="left:97.73%">17:45</span></div>
-            </div>
           </div>
         <table class="week">
           <caption class="sr">Orari settimanali</caption>
           <tbody>
-            <tr data-day="1"><th scope="row">Lunedì</th><td>7:30 – 12:00 · 13:45 – 17:45</td></tr>
-            <tr data-day="2"><th scope="row">Martedì</th><td>7:30 – 12:00 · 13:45 – 17:45</td></tr>
-            <tr data-day="3"><th scope="row">Mercoledì</th><td>7:30 – 12:00 · 13:45 – 17:45</td></tr>
-            <tr data-day="4"><th scope="row">Giovedì</th><td>7:30 – 12:00 · 13:45 – 17:45</td></tr>
-            <tr data-day="5"><th scope="row">Venerdì</th><td>7:30 – 12:00 · 13:45 – 17:45</td></tr>
+            <tr data-day="1,2,3,4,5"><th scope="row">Lun – Ven</th><td>7:30 – 12:00 · 13:45 – 17:45</td></tr>
             <tr data-day="6"><th scope="row">Sabato</th><td>Chiuso</td></tr>
             <tr data-day="0"><th scope="row">Domenica</th><td>Chiuso</td></tr>
           </tbody>
@@ -673,8 +653,8 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
         <p class="addr-w"><strong>Corso Europa 45</strong><span>23801 Calolziocorte (LC)</span></p>
         <div class="visit-actions">
           <a class="btn btn-paper" href="tel:+390341422461">Chiama 0341 422461</a>
-          <a class="btn btn-line-paper" href="https://www.google.com/maps/dir/?api=1&destination=CEB+Ferramenta+Corso+Europa+45+Calolziocorte" target="_blank" rel="noopener">Indicazioni stradali</a>
-          <button class="btn btn-line-paper" type="button" data-copy="Corso Europa 45, 23801 Calolziocorte (LC)">Copia indirizzo</button>
+          <a class="btn btn-line-paper" href="https://www.google.com/maps/dir/?api=1&destination=CEB+Ferramenta+Corso+Europa+45+Calolziocorte" target="_blank" rel="noopener">Indicazioni</a>
+          <button class="copy-link" type="button" data-copy="Corso Europa 45, 23801 Calolziocorte (LC)">Copia indirizzo</button>
         </div>
         <ul class="notes">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Parcheggio interno gratuito riservato ai clienti</li>
@@ -795,11 +775,9 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
     document.querySelectorAll('[data-status]').forEach(function(el){
       el.dataset.open=open; el.dataset.weekend=(n.day===0||n.day===6);
       el.querySelector('[data-status-text]').textContent=main; el.querySelector('[data-status-sub]').textContent=sub;
-      var now=el.querySelector('.dl-now'), inDay=n.day>=1&&n.day<=5&&n.min>=420&&n.min<=1080;
-      now.hidden=!inDay; if(inDay) now.style.left=((n.min-420)/660*100)+'%';
     });
     var m=document.querySelector('[data-mstat]'); m.dataset.open=open; m.querySelector('[data-status-text]').textContent=main+' · '+sub;
-    document.querySelectorAll('.week tr').forEach(function(tr){tr.classList.toggle('today',+tr.dataset.day===n.day)});
+    document.querySelectorAll('.week tr').forEach(function(tr){tr.classList.toggle('today',tr.dataset.day.split(',').indexOf(String(n.day))>-1)});
   }
   update(); setInterval(update,60000);
   document.querySelector('[data-year]').textContent=new Date().getFullYear();
