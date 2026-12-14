@@ -132,10 +132,7 @@ p{margin:0}
 .status{display:grid;gap:4px}
 .status-line{display:flex;align-items:center;gap:12px}
 .status-title{font-weight:600;font-stretch:112%;font-size:clamp(1.4rem,2.4vw,1.75rem);line-height:1.15}
-.status-dot{width:12px;height:12px;border-radius:50%;background:#9DB4D6;flex:none}
-.status[data-open="true"] .status-dot{background:#7EDDA6}
-.status[data-open="false"] .status-dot{background:#F4A08C}
-.status-sub{padding-left:24px;font-size:1rem;color:var(--blue-ink)}
+.status-sub{font-size:1rem;color:var(--blue-ink)}
 .dayline{margin-top:16px;position:relative}
 .dl-track{position:relative;height:8px;background:rgba(255,255,255,.16);border-radius:2px}
 .dl-open{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.88);border-radius:2px}
@@ -245,14 +242,22 @@ section.sec{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--ink)}
 .score b{font-size:clamp(4rem,9vw,7rem);font-weight:800;font-stretch:125%;line-height:.82;letter-spacing:-.04em;color:var(--blue)}
 .score .stars{display:flex;gap:4px;margin-bottom:8px}
 .score .stars svg{width:20px;height:20px}
-.rev{display:grid;gap:0;border-top:2px solid var(--ink)}
-@media (min-width:760px){.rev{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}}
-.rev blockquote{margin:0;padding:24px 0;border-bottom:1px solid var(--rule);display:grid;gap:12px}
+.rev{display:grid;gap:clamp(40px,5vw,56px)}
+.rev-group{display:grid;gap:16px;border-top:2px solid var(--ink);padding-top:20px}
+@media (min-width:900px){.rev-group{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:48px}}
+.rev-cat{display:grid;gap:4px;align-content:start}
+.rev-cat h3{font-size:1.4rem;font-stretch:118%;font-weight:750}
+.rev-cat p{color:var(--ink-2);font-size:.95rem}
+.rev-cat span{margin-top:8px;font-size:.85rem;font-weight:700;font-stretch:112%;color:var(--blue)}
+.rev-list{display:grid}
+@media (min-width:760px){.rev-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}}
+.rev blockquote{margin:0;padding:4px 0 24px;display:grid;gap:12px;align-content:start}
+.rev-list blockquote+blockquote{border-top:1px solid var(--rule);padding-top:20px}
+@media (min-width:760px){.rev-list blockquote+blockquote{border-top:0;padding-top:4px}.rev-list blockquote:nth-child(n+3){border-top:1px solid var(--rule);padding-top:20px}}
 .rev blockquote p{font-size:1.08rem;line-height:1.5;max-width:56ch}
-.rev blockquote.big p{font-size:clamp(1.3rem,2vw,1.6rem);font-weight:650;line-height:1.3;font-stretch:106%}
 .rev cite{font-style:normal;font-size:.85rem;color:var(--ink-2)}
 .rev cite b{color:var(--ink);font-weight:700;font-stretch:112%}
-.rev .reply{font-size:.9rem;color:var(--ink-2);border:1px solid var(--rule);padding:8px 12px;max-width:52ch}
+.rev .reply{font-size:.9rem;color:var(--ink-2);border:1px solid var(--rule);background:#fff;padding:8px 12px;justify-self:start}
 .rev .reply b{display:block;color:var(--blue);font-weight:700;font-stretch:112%;font-size:.8rem}
 
 /* visit (blue plate) */
@@ -318,9 +323,6 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--ink)}
 .mbar .btn{padding:12px}
 .mbar .mstat{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;font-stretch:112%}
-.mbar .mstat i{width:8px;height:8px;border-radius:50%;background:var(--ink-2)}
-.mbar .mstat[data-open="true"] i{background:var(--open)}
-.mbar .mstat[data-open="false"] i{background:var(--shut)}
 @media (min-width:900px){.mbar{display:none}}
 .toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 16px;font-weight:600;z-index:50;transition:opacity .25s,transform .25s var(--ease);pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -373,7 +375,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
 
         <div class="hours-plate" aria-labelledby="hero-status">
           <div class="status" id="hero-status" data-status>
-            <div class="status-line"><span class="status-dot" aria-hidden="true"></span><span class="status-title" data-status-text>Orari di apertura</span></div>
+            <div class="status-line"><span class="status-title" data-status-text>Orari di apertura</span></div>
             <p class="status-sub" data-status-sub>Lunedì–venerdì</p>
             <div class="dayline" aria-hidden="true">
               <div class="dl-track"><span class="dl-open" style="left:4.55%;width:40.91%"></span><span class="dl-open" style="left:61.36%;width:36.36%"></span><span class="dl-now" hidden></span></div>
@@ -574,14 +576,22 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
         </div>
       </div>
       <div class="rev">
-        <blockquote class="big"><p>«Per le chiavi non sono secondi a nessuno!»</p><cite><b>Fernanda</b> · Local Guide</cite></blockquote>
-        <blockquote class="big"><p>«Dopo anni a Lecco ho finalmente trovato una ferramenta specializzata e ben fornita.»</p><cite><b>Enrix Lange</b> · Local Guide</cite></blockquote>
-        <blockquote><p>«Una delle ferramenta tra le più fornite in zona, con prodotti di qualità! Michele è in gamba! Ho visto ottime offerte su alcuni prodotti della Beta. Consigliato»</p><cite><b>Luca Viganò</b> · Local Guide</cite><p class="reply"><b>Risposta di Michele</b> Grazie Luca, quando hai bisogno ci siamo</p></blockquote>
-        <blockquote><p>«Mi sono fatto sostituire le pile della chiave, titolare disponibilissimo, gentile ed efficace, più che onesto nel prezzo. Finalmente una ferramenta assortita, con personale più che qualificato anche per riparazione elettroutensili da cantiere e non»</p><cite><b>Michele Napolitano</b> · Local Guide</cite></blockquote>
-        <blockquote><p>«Ho comprato misuratori laser e livello elettronico. Marchi di qualità e prezzi concorrenziali. Michele sempre preparato, disponibile e gentile. Mi sono trovato molto bene»</p><cite><b>Ing. Luca Bruno</b> · Google</cite><p class="reply"><b>Risposta di Michele</b> Grazie Ingegnere, sempre a disposizione</p></blockquote>
-        <blockquote><p>«Sempre ben forniti, competenti e alla mano. Ormai il mio posto fisso ogni volta che sto facendo qualche progetto in casa»</p><cite><b>Max Inve</b> · Local Guide</cite></blockquote>
-        <blockquote><p>«Ottima ferramenta con un servizio impeccabile di duplicazione chiavi. Massima cortesia»</p><cite><b>Marco Schena</b> · Local Guide</cite></blockquote>
-        <blockquote><p>«Ferramenta ben fornita e proprietario gentile, comodo parcheggio!!!»</p><cite><b>Arturo Tentori</b> · Local Guide</cite><p class="reply"><b>Risposta di Michele</b> Grazie Arturo, quando ha bisogno ci siamo!</p></blockquote>
+        <div class="rev-group" aria-labelledby="rg0">
+          <div class="rev-cat"><h3 id="rg0">Chiavi e riparazioni</h3><p>Copie, pile dei telecomandi, elettroutensili</p><span>3 recensioni</span></div>
+          <div class="rev-list"><blockquote><p>«Per le chiavi non sono secondi a nessuno!»</p><cite><b>Fernanda</b> · Local Guide</cite></blockquote><blockquote><p>«Ottima ferramenta con un servizio impeccabile di duplicazione chiavi. Massima cortesia»</p><cite><b>Marco Schena</b> · Local Guide</cite></blockquote><blockquote><p>«Mi sono fatto sostituire le pile della chiave, titolare disponibilissimo, gentile ed efficace, più che onesto nel prezzo. Finalmente una ferramenta assortita, con personale più che qualificato anche per riparazione elettroutensili da cantiere e non»</p><cite><b>Michele Napolitano</b> · Local Guide</cite></blockquote></div>
+        </div>
+        <div class="rev-group" aria-labelledby="rg1">
+          <div class="rev-cat"><h3 id="rg1">Assortimento e qualità</h3><p>Marchi, scelta e prezzi</p><span>4 recensioni</span></div>
+          <div class="rev-list"><blockquote><p>«Dopo anni a Lecco ho finalmente trovato una ferramenta specializzata e ben fornita. Personale professionale e super disponibile»</p><cite><b>Enrix Lange</b> · Local Guide</cite></blockquote><blockquote><p>«Una delle ferramenta tra le più fornite in zona, con prodotti di qualità! Michele è in gamba! Ho visto ottime offerte su alcuni prodotti della Beta. Consigliato»</p><cite><b>Luca Viganò</b> · Local Guide</cite><p class="reply"><b>Risposta di Michele</b> Grazie Luca, quando hai bisogno ci siamo</p></blockquote><blockquote><p>«Ho comprato misuratori laser e livello elettronico. Marchi di qualità e prezzi concorrenziali. Michele sempre preparato, disponibile e gentile. Mi sono trovato molto bene»</p><cite><b>Ing. Luca Bruno</b> · Google</cite><p class="reply"><b>Risposta di Michele</b> Grazie Ingegnere, sempre a disposizione</p></blockquote><blockquote><p>«Una ferramenta con tanta merce ad altissima qualità»</p><cite><b>Maria Adele Riva</b> · Local Guide</cite></blockquote></div>
+        </div>
+        <div class="rev-group" aria-labelledby="rg2">
+          <div class="rev-cat"><h3 id="rg2">Consigli al banco</h3><p>Aiuto per scegliere il pezzo giusto</p><span>3 recensioni</span></div>
+          <div class="rev-list"><blockquote><p>«Sempre ben forniti, competenti e alla mano. Ormai il mio posto fisso ogni volta che sto facendo qualche progetto in casa»</p><cite><b>Max Inve</b> · Local Guide</cite></blockquote><blockquote><p>«Altamente raccomandato. Sono sempre soddisfatto quando vado da loro; ricevo tutto l'aiuto e i suggerimenti di cui ho bisogno»</p><cite><b>Mario G.S</b> · Google</cite><p class="reply"><b>Risposta di Michele</b> Grazie Mario, sempre a disposizione</p></blockquote><blockquote><p>«Disponibilità e competenza al servizio del cliente»</p><cite><b>Luca Mazzoleni</b> · Local Guide</cite></blockquote></div>
+        </div>
+        <div class="rev-group" aria-labelledby="rg3">
+          <div class="rev-cat"><h3 id="rg3">Parcheggio e comodità</h3><p>Si arriva, si carica, si riparte</p><span>2 recensioni</span></div>
+          <div class="rev-list"><blockquote><p>«Ferramenta ben fornita e proprietario gentile, comodo parcheggio!!!»</p><cite><b>Arturo Tentori</b> · Local Guide</cite><p class="reply"><b>Risposta di Michele</b> Grazie Arturo, quando ha bisogno ci siamo!</p></blockquote><blockquote><p>«Molto comoda con molti parcheggi. Personale preparato e molto fornita»</p><cite><b>Marco Stucchi</b> · Local Guide</cite></blockquote></div>
+        </div>
       </div>
     </div>
   </section>
@@ -591,7 +601,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
       <div>
         <h2 class="display" id="h-orari" style="margin-bottom:28px">Orari e indirizzo</h2>
         <div class="status" data-status>
-            <div class="status-line"><span class="status-dot" aria-hidden="true"></span><span class="status-title" data-status-text>Orari di apertura</span></div>
+            <div class="status-line"><span class="status-title" data-status-text>Orari di apertura</span></div>
             <p class="status-sub" data-status-sub>Lunedì–venerdì</p>
             <div class="dayline" aria-hidden="true">
               <div class="dl-track"><span class="dl-open" style="left:4.55%;width:40.91%"></span><span class="dl-open" style="left:61.36%;width:36.36%"></span><span class="dl-now" hidden></span></div>
@@ -700,7 +710,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
 </footer>
 
 <div class="mbar" aria-label="Azioni rapide">
-  <div class="mstat" data-mstat><i aria-hidden="true"></i><span data-status-text>Orari di apertura</span></div>
+  <div class="mstat" data-mstat><span data-status-text>Orari di apertura</span></div>
   <a class="btn btn-blue" href="tel:+390341422461">Chiama</a>
   <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=CEB+Ferramenta+Corso+Europa+45+Calolziocorte" target="_blank" rel="noopener">Indicazioni</a>
 </div>
