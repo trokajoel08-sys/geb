@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preventivo</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url("public/fonts/archivo-latin.woff2") format("woff2")}
+:root{
+  --paper:#fff;--desk:#E6E9ED;--ink:#14171B;--ink-2:#4A5058;--ink-3:#7A818B;--rule:#D5DAE0;
+  --blue:#1D58A6;--blue-soft:#EAF1FA;--warn:#B3361F;--tab:#F2C230;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+
+/* ---------- barra strumenti (solo schermo) ---------- */
+.bar{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff}
+.bar-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.bar h1{font-size:1rem;font-weight:800;font-stretch:118%;margin:0 12px 0 0;white-space:nowrap}
+.bar .sp{flex:1}
+.b{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;padding:8px 12px;border-radius:4px;font-weight:600;font-size:.9rem;transition:background-color .15s,border-color .15s;white-space:nowrap}
+.b:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5)}
+.b:focus-visible,.mini:focus-visible{outline:2px solid var(--tab);outline-offset:2px}
+.b-main{background:var(--blue);border-color:var(--blue)}
+.b-main:hover{background:#2465BC;border-color:#2465BC}
+.b svg{width:16px;height:16px}
+.saved{font-size:.82rem;color:rgba(255,255,255,.6);min-width:70px}
+
+.layout{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+@media (min-width:1060px){.layout{grid-template-columns:minmax(0,1fr) 260px}}
+
+/* pannello impostazioni */
+.panel{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:16px;display:grid;gap:14px;position:sticky;top:72px}
+.panel h2{font-size:.95rem;margin:0;font-weight:800;font-stretch:112%}
+.panel label{display:grid;gap:4px;font-size:.85rem;font-weight:600;color:var(--ink-2)}
+.panel input[type=text],.panel input[type=number]{border:1px solid var(--rule);border-radius:4px;padding:8px 10px;width:100%;background:#fff}
+.panel .chk{display:flex;gap:8px;align-items:flex-start;font-weight:500;color:var(--ink)}
+.panel .chk input{margin-top:3px}
+.panel .hint{font-size:.8rem;color:var(--ink-3);margin:0}
+.panel hr{border:0;border-top:1px solid var(--rule);margin:2px 0}
+
+/* ---------- foglio A4 ---------- */
+.sheet{background:var(--paper);width:100%;max-width:210mm;margin:0 auto;padding:16mm 15mm 14mm;box-shadow:0 1px 3px rgba(20,23,27,.08),0 12px 32px rgba(20,23,27,.08);border-radius:2px}
+@media (max-width:640px){.sheet{padding:24px 18px}}
+
+[contenteditable]{outline:none;border-radius:3px;transition:background-color .15s,box-shadow .15s;white-space:pre-wrap;word-break:break-word}
+[contenteditable]:hover{background:var(--blue-soft)}
+[contenteditable]:focus{background:var(--blue-soft);box-shadow:0 0 0 2px var(--blue)}
+[contenteditable]:empty::before{content:attr(data-ph);color:var(--ink-3)}
+
+.head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.from{display:grid;gap:2px}
+.logo-slot{margin-bottom:10px;min-height:0}
+.logo-slot img{max-height:56px;max-width:220px;display:block}
+.from-name{font-size:1.25rem;font-weight:800;font-stretch:118%;line-height:1.2}
+.from-det{font-size:.86rem;color:var(--ink-2)}
+.doc-title{text-align:right;display:grid;gap:6px;justify-items:end}
+.doc-title .t{font-size:2rem;font-weight:800;font-stretch:125%;letter-spacing:-.01em;line-height:1;color:var(--blue)}
+.meta{display:grid;grid-template-columns:auto auto;gap:2px 12px;font-size:.86rem;align-items:baseline}
+.meta dt{color:var(--ink-3);text-align:right}
+.meta dd{margin:0;font-weight:600;text-align:right;min-width:110px}
+.meta input{border:0;background:transparent;font-weight:600;text-align:right;padding:0;width:130px;border-radius:3px}
+.meta input:hover{background:var(--blue-soft)}
+.meta input:focus{outline:none;background:var(--blue-soft);box-shadow:0 0 0 2px var(--blue)}
+
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:20px 0 16px}
+@media (max-width:640px){.parties,.head{grid-template-columns:1fr}.doc-title{justify-items:start;text-align:left}.meta dt,.meta dd,.meta input{text-align:left}}
+.lbl{font-size:.72rem;font-weight:700;letter-spacing:.04em;color:var(--ink-3);margin-bottom:4px}
+.to-name{font-size:1.05rem;font-weight:700}
+.to-det{font-size:.88rem;color:var(--ink-2)}
+.subject{margin:4px 0 18px;padding:12px 14px;background:#F6F7F8;border-left:3px solid var(--blue)}
+.subject .v{font-weight:600}
+
+/* tabella voci */
+.items-scroll{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:700px){table.items{min-width:640px}}
+table.items{width:100%;border-collapse:collapse;font-size:.9rem}
+.items th{font-size:.72rem;font-weight:700;letter-spacing:.04em;color:var(--ink-3);text-align:left;padding:8px 6px;border-bottom:1px solid var(--ink)}
+.items th.n,.items td.n{text-align:right}
+.items td{padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+.items tr{break-inside:avoid}
+.items .desc{font-weight:600}
+.items .det{font-size:.84rem;color:var(--ink-2);margin-top:2px}
+.items input{width:100%;border:1px solid transparent;background:transparent;padding:2px 4px;border-radius:3px;text-align:right}
+.items input.u{text-align:left}
+.items input:hover{background:var(--blue-soft)}
+.items input:focus{outline:none;background:var(--blue-soft);border-color:var(--blue)}
+.items .tot{font-weight:700;white-space:nowrap;padding-top:10px}
+.c-idx{width:28px;color:var(--ink-3)}
+.c-qty{width:64px}.c-unit{width:72px}.c-price{width:104px}.c-disc{width:64px}.c-tot{width:110px}.c-act{width:64px}
+.rowctl{display:flex;gap:2px;justify-content:flex-end;opacity:.35;transition:opacity .15s}
+tr:hover .rowctl,.rowctl:focus-within{opacity:1}
+.mini{border:0;background:transparent;width:22px;height:22px;border-radius:3px;display:grid;place-items:center;color:var(--ink-2);padding:0}
+.mini:hover{background:var(--desk);color:var(--ink)}
+.mini.del:hover{color:var(--warn)}
+.mini svg{width:14px;height:14px}
+.add-row{margin-top:8px;border:1px dashed var(--rule);background:transparent;color:var(--blue);font-weight:600;padding:8px 12px;border-radius:4px;width:100%;text-align:left;transition:border-color .15s,background-color .15s}
+.add-row:hover{border-color:var(--blue);background:var(--blue-soft)}
+table.items.nodisc .c-disc,table.items.nodisc td.disc{display:none}
+
+/* totali */
+.sum-wrap{display:grid;grid-template-columns:1fr 280px;gap:24px;margin-top:18px;align-items:start}
+@media (max-width:640px){.sum-wrap{grid-template-columns:1fr}}
+.totals{display:grid;font-size:.92rem}
+.totals div{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.totals div span:last-child{font-weight:600;white-space:nowrap}
+.totals .grand{border-bottom:0;border-top:2px solid var(--ink);margin-top:4px;padding-top:10px;font-size:1.15rem}
+.totals .grand span{font-weight:800!important;font-stretch:112%}
+.totals .pay{background:var(--blue);color:#fff;padding:8px 10px;border:0;margin-top:6px;border-radius:2px}
+.totals .minus span:last-child{color:var(--warn)}
+.legal-note{font-size:.8rem;color:var(--ink-2);margin-top:8px}
+
+.block{margin-top:22px}
+.block .v{font-size:.88rem;color:var(--ink-2)}
+
+/* firme */
+.signs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;break-inside:avoid}
+@media (max-width:640px){.signs{grid-template-columns:1fr}}
+.sign .pad{position:relative;border-bottom:1px solid var(--ink);height:96px;margin-top:6px;touch-action:none}
+.sign canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;border-radius:3px;background:repeating-linear-gradient(0deg,transparent 0 23px,transparent 23px 24px)}
+.sign .pad:hover canvas{background:var(--blue-soft)}
+.sign .pad-hint{position:absolute;inset:0;display:grid;place-items:center;font-size:.8rem;color:var(--ink-3);pointer-events:none}
+.sign .who{font-size:.86rem;margin-top:6px}
+.sign .tools{display:flex;gap:6px;margin-top:6px}
+.sign .tools button{border:1px solid var(--rule);background:#fff;border-radius:4px;font-size:.78rem;padding:4px 8px;color:var(--ink-2)}
+.sign .tools button:hover{border-color:var(--blue);color:var(--blue)}
+.place{font-size:.86rem;color:var(--ink-2);margin-top:22px}
+.place span[contenteditable]{color:var(--ink);font-weight:600}
+
+.foot-note{margin-top:20px;padding-top:10px;border-top:1px solid var(--rule);font-size:.75rem;color:var(--ink-3)}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,12px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:4px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sig-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left center;display:none}
+.print-only{display:none}
+.totals,.sum-wrap>div:last-child{break-inside:avoid}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- stampa / PDF ---------- */
+@page{size:A4;margin:12mm 12mm 14mm}
+@media print{
+  html,body{background:#fff}
+  body{font-size:10.5pt}
+  .bar,.panel,.no-print,.rowctl,.add-row,.sign .tools,.pad-hint,.c-act,td.act{display:none!important}
+  .layout{display:block;padding:0;max-width:none}
+  .items-scroll{overflow:visible}
+  table.items{min-width:0!important}
+  .sheet{box-shadow:none;max-width:none;padding:0;margin:0}
+  [contenteditable]:empty::before{content:none}
+  [contenteditable],.items input,.meta input{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+  .sign canvas{background:transparent!important}
+  .subject{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .totals .pay,.doc-title .t{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .is-empty{display:none!important}
+  .screen-only{display:none!important}
+  .print-only{display:inline!important}
+  .sign canvas{display:none!important}
+  .sig-img:not([hidden]){display:block!important}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <h1>Preventivo</h1>
+    <button class="b b-main" type="button" id="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Esporta PDF</button>
+    <button class="b" type="button" id="btn-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Aggiungi riga</button>
+    <span class="sp"></span>
+    <span class="saved" id="saved" aria-live="polite"></span>
+    <button class="b" type="button" id="btn-save">Salva file</button>
+    <button class="b" type="button" id="btn-open">Apri file</button>
+    <button class="b" type="button" id="btn-new">Nuovo</button>
+    <input type="file" id="file-open" accept=".json,application/json" class="sr" tabindex="-1">
+  </div>
+</div>
+
+<div class="layout">
+  <main class="sheet" id="sheet">
+
+    <header class="head">
+      <div class="from">
+        <div class="logo-slot" id="logo-slot"></div>
+        <div class="from-name" contenteditable data-bind="from.nome" data-ph="Il tuo nome o ragione sociale"></div>
+        <div class="from-det" contenteditable data-bind="from.dettagli" data-ph="Indirizzo · P. IVA · Codice fiscale · Telefono · Email"></div>
+      </div>
+      <div class="doc-title">
+        <div class="t" contenteditable data-bind="doc.titolo" data-ph="Preventivo"></div>
+        <dl class="meta">
+          <dt>Numero</dt><dd><input type="text" data-bind="doc.numero" aria-label="Numero preventivo"></dd>
+          <dt>Data</dt><dd><input type="date" data-bind="doc.data" aria-label="Data" class="screen-only"><span class="print-only" id="date-text"></span></dd>
+          <dt>Validità</dt><dd><input type="text" data-bind="doc.validita" aria-label="Validità"></dd>
+        </dl>
+      </div>
+    </header>
+
+    <section class="parties">
+      <div>
+        <div class="lbl">CLIENTE</div>
+        <div class="to-name" contenteditable data-bind="to.nome" data-ph="Nome del cliente"></div>
+        <div class="to-det" contenteditable data-bind="to.dettagli" data-ph="Indirizzo · P. IVA · Email"></div>
+      </div>
+      <div>
+        <div class="lbl" contenteditable data-bind="extra.titolo" data-ph="ALTRO (facoltativo)"></div>
+        <div class="to-det" contenteditable data-bind="extra.testo" data-ph="Riferimento, referente, luogo dei lavori…"></div>
+      </div>
+    </section>
+
+    <div class="subject">
+      <div class="lbl">OGGETTO</div>
+      <div class="v" contenteditable data-bind="doc.oggetto" data-ph="Oggetto del preventivo"></div>
+    </div>
+
+    <div class="items-scroll"><table class="items" id="items">
+      <thead>
+        <tr>
+          <th class="c-idx">#</th>
+          <th>DESCRIZIONE</th>
+          <th class="c-qty n">QTÀ</th>
+          <th class="c-unit">U.M.</th>
+          <th class="c-price n">PREZZO</th>
+          <th class="c-disc n">SCONTO</th>
+          <th class="c-tot n">IMPORTO</th>
+          <th class="c-act"><span class="sr">Azioni</span></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <button class="add-row" type="button" id="add-row">+ Aggiungi una voce</button>
+
+    <div class="sum-wrap">
+      <div>
+        <div class="block" style="margin-top:0">
+          <div class="lbl">NOTE</div>
+          <div class="v" contenteditable data-bind="note" data-ph="Note per il cliente (facoltativo)"></div>
+        </div>
+        <div class="block">
+          <div class="lbl">CONDIZIONI</div>
+          <div class="v" contenteditable data-bind="condizioni" data-ph="Pagamento, tempi di consegna, cosa è escluso…"></div>
+        </div>
+      </div>
+      <div>
+        <div class="totals" id="totals"></div>
+        <div class="legal-note" contenteditable data-bind="notaFiscale" data-ph="Nota fiscale (es. regime forfettario)"></div>
+      </div>
+    </div>
+
+    <p class="place">Luogo e data: <span contenteditable data-bind="luogo" data-ph="Luogo"></span>, <span id="place-date"></span></p>
+
+    <section class="signs">
+      <div class="sign" data-sign="fornitore">
+        <div class="lbl" contenteditable data-bind="firme.titoloFornitore"></div>
+        <div class="pad"><canvas aria-label="Firma del fornitore: disegna con mouse o dito"></canvas><span class="pad-hint">Firma qui con mouse o dito</span><img class="sig-img" alt=""></div>
+        <div class="who" contenteditable data-bind="firme.nomeFornitore" data-ph="Nome e cognome"></div>
+        <div class="tools"><button type="button" data-act="clear">Cancella</button><button type="button" data-act="upload">Carica immagine</button></div>
+      </div>
+      <div class="sign" data-sign="cliente">
+        <div class="lbl" contenteditable data-bind="firme.titoloCliente"></div>
+        <div class="pad"><canvas aria-label="Firma del cliente: disegna con mouse o dito"></canvas><span class="pad-hint">Firma qui con mouse o dito</span><img class="sig-img" alt=""></div>
+        <div class="who" contenteditable data-bind="firme.nomeCliente" data-ph="Nome e cognome"></div>
+        <div class="tools"><button type="button" data-act="clear">Cancella</button><button type="button" data-act="upload">Carica immagine</button></div>
+      </div>
+    </section>
+
+    <div class="foot-note" contenteditable data-bind="piede" data-ph="Piè di pagina (facoltativo)"></div>
+  </main>
+
+  <aside class="panel" aria-label="Impostazioni">
+    <h2>Impostazioni</h2>
+    <label>IVA %
+      <input type="number" min="0" max="100" step="1" data-set="iva">
+    </label>
+    <label class="chk"><input type="checkbox" data-set="ritenuta"> Ritenuta d'acconto</label>
+    <label>Ritenuta %
+      <input type="number" min="0" max="100" step="1" data-set="ritPerc">
+    </label>
+    <label class="chk"><input type="checkbox" data-set="bollo"> Marca da bollo (2 €)</label>
+    <p class="hint">Regime forfettario: IVA 0, marca da bollo sopra 77,47 € e la nota fiscale sotto i totali.</p>
+    <button class="b" type="button" id="btn-forf" style="color:var(--ink);border-color:var(--rule);justify-content:center">Imposta regime forfettario</button>
+    <hr>
+    <label class="chk"><input type="checkbox" data-set="mostraSconto"> Colonna sconto</label>
+    <hr>
+    <h2>Logo</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="b" type="button" id="btn-logo" style="color:var(--ink);border-color:var(--rule)">Carica logo</button>
+      <button class="b" type="button" id="btn-logo-del" style="color:var(--ink);border-color:var(--rule)">Togli</button>
+    </div>
+    <input type="file" id="file-logo" accept="image/*" class="sr" tabindex="-1">
+    <input type="file" id="file-sign" accept="image/*" class="sr" tabindex="-1">
+    <hr>
+    <p class="hint">Clicca su qualsiasi testo del foglio per modificarlo. Tutto si salva da solo in questo browser. Per il PDF scegli "Salva come PDF" nella finestra di stampa.</p>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var KEY='preventivo-v1';
+  var eur={format:function(n){
+    var neg=n<0,a=Math.abs(n).toFixed(2).split('.');
+    var out=a[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+a[1]+' €';
+    return (neg?'−':'')+out;
+  }};
+  function fmtNum(n){return eur.format(n).replace(' €','')}
+  var today=new Date().toISOString().slice(0,10);
+
+  function defaults(){
+    return {
+      doc:{titolo:'Preventivo',numero:new Date().getFullYear()+'-001',data:today,validita:'30 giorni',
+        oggetto:'Realizzazione del sito web di Ferramenta CEB'},
+      from:{nome:'',dettagli:''},
+      to:{nome:'CEB di Bonacina Michele',dettagli:'Corso Europa 45\n23801 Calolziocorte (LC)\nP. IVA 01476750169\ncebdibonacina@gmail.com'},
+      extra:{titolo:'',testo:''},
+      items:[
+        {desc:'Progettazione grafica e sviluppo del sito',det:'Sito su misura di una pagina, adatto a telefono, tablet e computer. Stato aperto/chiuso in tempo reale, indice delle sezioni, modulo contatti.',qty:'1',unit:'a corpo',price:'900',disc:'0'},
+        {desc:'Testi e foto',det:'Raccolta delle informazioni, scrittura dei testi, ottimizzazione delle foto del negozio.',qty:'1',unit:'a corpo',price:'150',disc:'0'},
+        {desc:'Pagina privacy e cookie',det:'Informativa privacy, mappa di Google caricata solo con il consenso.',qty:'1',unit:'a corpo',price:'100',disc:'0'},
+        {desc:'Pubblicazione online',det:'Messa online, collegamento del dominio, Google Search Console, link nella scheda Google Maps.',qty:'1',unit:'a corpo',price:'150',disc:'0'},
+        {desc:'Assistenza e modifiche (facoltativo)',det:'Piccole modifiche a testi, orari e foto.',qty:'12',unit:'mesi',price:'25',disc:'0'}
+      ],
+      iva:22,ritenuta:false,ritPerc:20,bollo:false,mostraSconto:false,
+      note:'',
+      condizioni:'Pagamento: 50% all\'accettazione, 50% alla consegna.\nTempi: 2 settimane dall\'accettazione e dalla ricezione dei materiali.\nDominio e hosting esclusi, a carico del cliente.',
+      notaFiscale:'',
+      luogo:'Calolziocorte',
+      firme:{titoloFornitore:'IL FORNITORE',titoloCliente:'PER ACCETTAZIONE, IL CLIENTE',nomeFornitore:'',nomeCliente:'',fornitore:null,cliente:null},
+      piede:'',
+      logo:null
+    };
+  }
+  function merge(base,over){
+    for(var k in over){
+      if(over[k]&&typeof over[k]==='object'&&!Array.isArray(over[k])&&base[k]&&typeof base[k]==='object') merge(base[k],over[k]);
+      else base[k]=over[k];
+    }
+    return base;
+  }
+  var S;
+  try{S=merge(defaults(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=defaults()}
+
+  // ---------- utilità ----------
+  function get(path){return path.split('.').reduce(function(o,k){return o==null?o:o[k]},S)}
+  function set(path,v){var ks=path.split('.'),o=S;for(var i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=v}
+  function num(v){var t=String(v==null?'':v).trim().replace(/\s|€/g,'');if(t.indexOf(',')>-1)t=t.replace(/\./g,'').replace(',','.');var n=parseFloat(t);return isFinite(n)?n:0}
+  function round(n){return Math.round(n*100)/100}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var toastT;function say(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on')},2200)}
+
+  var saveT;
+  function save(){
+    clearTimeout(saveT);
+    saveT=setTimeout(function(){
+      try{localStorage.setItem(KEY,JSON.stringify(S));$('#saved').textContent='Salvato'}
+      catch(e){$('#saved').textContent='Non salvato';say('Spazio pieno: usa "Salva file" o togli logo e firme caricate')}
+    },300);
+    $('#saved').textContent='…';
+  }
+
+  // ---------- campi liberi ----------
+  function bindFields(){
+    $$('[data-bind]').forEach(function(el){
+      var p=el.dataset.bind,v=get(p);
+      if(el.tagName==='INPUT') el.value=v||'';
+      else el.innerText=v||'';
+      markEmpty(el);
+    });
+  }
+  function markEmpty(el){
+    if(el.tagName==='INPUT') return;
+    var empty=!el.innerText.trim();
+    el.classList.toggle('is-empty',empty);
+    var blk=el.closest('.block');if(blk) blk.classList.toggle('is-empty',empty);
+  }
+  document.addEventListener('input',function(e){
+    var el=e.target.closest&&e.target.closest('[data-bind]');
+    if(el){
+      set(el.dataset.bind,el.tagName==='INPUT'?el.value:el.innerText.replace(/\n$/,''));
+      markEmpty(el);
+      if(el.dataset.bind==='doc.data') placeDate();
+      save();
+    }
+  });
+  // incolla solo testo semplice
+  document.addEventListener('paste',function(e){
+    var el=e.target.closest&&e.target.closest('[contenteditable]');
+    if(!el) return;
+    e.preventDefault();
+    var t=(e.clipboardData||window.clipboardData).getData('text/plain');
+    document.execCommand('insertText',false,t);
+  });
+  function placeDate(){
+    var d=S.doc.data?new Date(S.doc.data+'T12:00:00'):null;
+    $('#place-date').textContent=d&&!isNaN(d)?d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}):'';
+    $('#date-text').textContent=d&&!isNaN(d)?d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
+  }
+
+  // ---------- voci ----------
+  var ICON={
+    up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>',
+    down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+    dup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16V4h12"/></svg>',
+    del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>'
+  };
+  function lineTotal(it){return round(num(it.qty)*num(it.price)*(1-num(it.disc)/100))}
+  function renderRows(){
+    var tb=$('#rows');
+    tb.innerHTML=S.items.map(function(it,i){
+      return '<tr data-i="'+i+'">'+
+        '<td class="c-idx">'+(i+1)+'</td>'+
+        '<td><div class="desc" contenteditable data-f="desc" data-ph="Descrizione">'+esc(it.desc)+'</div>'+
+        '<div class="det" contenteditable data-f="det" data-ph="Dettagli (facoltativo)">'+esc(it.det)+'</div></td>'+
+        '<td><input inputmode="decimal" data-f="qty" value="'+esc(it.qty)+'" aria-label="Quantità riga '+(i+1)+'"></td>'+
+        '<td><input class="u" data-f="unit" value="'+esc(it.unit)+'" aria-label="Unità di misura riga '+(i+1)+'"></td>'+
+        '<td><input inputmode="decimal" data-f="price" value="'+esc(fmtNum(num(it.price)))+'" aria-label="Prezzo unitario riga '+(i+1)+' in euro"></td>'+
+        '<td class="disc"><input inputmode="decimal" data-f="disc" value="'+esc(it.disc)+'" aria-label="Sconto percentuale riga '+(i+1)+'"></td>'+
+        '<td class="n tot" data-tot>'+eur.format(lineTotal(it))+'</td>'+
+        '<td class="act"><div class="rowctl">'+
+          '<button class="mini" type="button" data-a="up" title="Sposta su" aria-label="Sposta su">'+ICON.up+'</button>'+
+          '<button class="mini" type="button" data-a="down" title="Sposta giù" aria-label="Sposta giù">'+ICON.down+'</button>'+
+          '<button class="mini" type="button" data-a="dup" title="Duplica" aria-label="Duplica">'+ICON.dup+'</button>'+
+          '<button class="mini del" type="button" data-a="del" title="Elimina" aria-label="Elimina">'+ICON.del+'</button>'+
+        '</div></td></tr>';
+    }).join('');
+    $$('#rows [contenteditable]').forEach(markEmpty);
+    renderTotals();
+  }
+  $('#rows').addEventListener('input',function(e){
+    var f=e.target.dataset.f;if(!f) return;
+    var tr=e.target.closest('tr'),i=+tr.dataset.i;
+    S.items[i][f]=e.target.tagName==='INPUT'?e.target.value:e.target.innerText.replace(/\n$/,'');
+    if(e.target.tagName!=='INPUT') markEmpty(e.target);
+    $('[data-tot]',tr).textContent=eur.format(lineTotal(S.items[i]));
+    renderTotals();save();
+  });
+  $('#rows').addEventListener('change',function(e){
+    if(e.target.dataset.f!=='price') return;
+    var i=+e.target.closest('tr').dataset.i;
+    S.items[i].price=e.target.value=fmtNum(num(e.target.value));save();
+  });
+  $('#rows').addEventListener('click',function(e){
+    var b=e.target.closest('[data-a]');if(!b) return;
+    var i=+b.closest('tr').dataset.i,a=b.dataset.a,it=S.items;
+    if(a==='up'&&i>0){it.splice(i-1,0,it.splice(i,1)[0])}
+    else if(a==='down'&&i<it.length-1){it.splice(i+1,0,it.splice(i,1)[0])}
+    else if(a==='dup'){it.splice(i+1,0,JSON.parse(JSON.stringify(it[i])))}
+    else if(a==='del'){if(it.length===1){it[0]={desc:'',det:'',qty:'1',unit:'',price:'0',disc:'0'}}else it.splice(i,1)}
+    renderRows();save();
+  });
+  function addRow(){
+    S.items.push({desc:'',det:'',qty:'1',unit:'pz',price:'0',disc:'0'});
+    renderRows();save();
+    var last=$('#rows tr:last-child .desc');last.focus();
+  }
+  $('#add-row').addEventListener('click',addRow);
+  $('#btn-add').addEventListener('click',addRow);
+
+  // ---------- totali ----------
+  function renderTotals(){
+    var sub=round(S.items.reduce(function(a,it){return a+lineTotal(it)},0));
+    var ivaP=num(S.iva),iva=round(sub*ivaP/100);
+    var rit=S.ritenuta?round(sub*num(S.ritPerc)/100):0;
+    var bollo=S.bollo?2:0;
+    var tot=round(sub+iva+bollo);
+    var rows=[['Imponibile',eur.format(sub)]];
+    rows.push(['IVA '+String(ivaP).replace('.',',')+'%',eur.format(iva)]);
+    if(bollo) rows.push(['Marca da bollo',eur.format(bollo)]);
+    var h=rows.map(function(r){return '<div><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'}).join('');
+    h+='<div class="grand"><span>Totale</span><span>'+eur.format(tot)+'</span></div>';
+    if(rit){
+      h+='<div class="minus"><span>Ritenuta d\'acconto '+String(num(S.ritPerc)).replace('.',',')+'%</span><span>− '+eur.format(rit)+'</span></div>';
+      h+='<div class="pay"><span>Netto a pagare</span><span>'+eur.format(round(tot-rit))+'</span></div>';
+    }
+    $('#totals').innerHTML=h;
+    var anyDisc=S.items.some(function(it){return num(it.disc)!==0});
+    $('#items').classList.toggle('nodisc',!S.mostraSconto&&!anyDisc);
+  }
+
+  // ---------- impostazioni ----------
+  function bindSettings(){
+    $$('[data-set]').forEach(function(el){
+      var k=el.dataset.set;
+      if(el.type==='checkbox') el.checked=!!S[k]; else el.value=S[k];
+    });
+  }
+  $('.panel').addEventListener('input',function(e){
+    var k=e.target.dataset.set;if(!k) return;
+    S[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;
+    renderTotals();save();
+  });
+  $('#btn-forf').addEventListener('click',function(){
+    S.iva=0;S.ritenuta=false;
+    var sub=S.items.reduce(function(a,it){return a+lineTotal(it)},0);
+    S.bollo=sub>77.47;
+    S.notaFiscale='Operazione in franchigia da IVA ai sensi dell\'art. 1, commi 54–89, Legge 190/2014 (regime forfettario). Operazione non soggetta a ritenuta d\'acconto ai sensi dell\'art. 1, comma 67, Legge 190/2014.'+(S.bollo?' Imposta di bollo assolta sull\'originale.':'');
+    bindSettings();bindFields();renderTotals();save();say('Regime forfettario impostato');
+  });
+
+  // ---------- logo ----------
+  function shrink(file,max,cb){
+    var r=new FileReader();
+    r.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
+        c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        cb(c.toDataURL('image/png'));
+      };
+      img.src=r.result;
+    };
+    r.readAsDataURL(file);
+  }
+  function renderLogo(){
+    $('#logo-slot').innerHTML=S.logo?'<img src="'+S.logo+'" alt="Logo">':'';
+  }
+  $('#btn-logo').addEventListener('click',function(){$('#file-logo').click()});
+  $('#file-logo').addEventListener('change',function(){
+    var f=this.files[0];if(!f) return;
+    shrink(f,480,function(d){S.logo=d;renderLogo();save()});this.value='';
+  });
+  $('#btn-logo-del').addEventListener('click',function(){S.logo=null;renderLogo();save()});
+
+  // ---------- firme ----------
+  var pads={};
+  function setupPad(box){
+    var who=box.dataset.sign,canvas=$('canvas',box),hint=$('.pad-hint',box),sig=$('.sig-img',box),ctx=canvas.getContext('2d');
+    var drawing=false,last=null;
+    function size(){
+      var r=canvas.getBoundingClientRect(),dpr=Math.max(2,window.devicePixelRatio||1);
+      canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      ctx.lineWidth=2;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#14171B';
+      paint();
+    }
+    function paint(){
+      var r=canvas.getBoundingClientRect();
+      ctx.clearRect(0,0,r.width,r.height);
+      hint.style.display=S.firme[who]?'none':'';
+      sig.src=S.firme[who]||'';sig.hidden=!S.firme[who];
+      if(!S.firme[who]) return;
+      var img=new Image();
+      img.onload=function(){
+        var s=Math.min(r.width/img.width,r.height/img.height),w=img.width*s,h=img.height*s;
+        ctx.drawImage(img,(r.width-w)/2,(r.height-h)/2,w,h);
+      };
+      img.src=S.firme[who];
+    }
+    function pos(e){var r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+    canvas.addEventListener('pointerdown',function(e){
+      drawing=true;last=pos(e);canvas.setPointerCapture(e.pointerId);hint.style.display='none';
+      ctx.beginPath();ctx.arc(last.x,last.y,1,0,Math.PI*2);ctx.fillStyle='#14171B';ctx.fill();
+    });
+    canvas.addEventListener('pointermove',function(e){
+      if(!drawing) return;
+      var p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;
+    });
+    function end(){
+      if(!drawing) return;drawing=false;
+      S.firme[who]=canvas.toDataURL('image/png');sig.src=S.firme[who];sig.hidden=false;save();
+    }
+    canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('[data-act]');if(!b) return;
+      if(b.dataset.act==='clear'){S.firme[who]=null;paint();save()}
+      if(b.dataset.act==='upload'){signTarget=who;$('#file-sign').click()}
+    });
+    pads[who]={size:size,paint:paint};
+    size();
+  }
+  var signTarget=null;
+  $('#file-sign').addEventListener('change',function(){
+    var f=this.files[0];if(!f||!signTarget) return;
+    shrink(f,800,function(d){S.firme[signTarget]=d;pads[signTarget].paint();save()});this.value='';
+  });
+  $$('.sign').forEach(setupPad);
+  var rT;window.addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(function(){for(var k in pads)pads[k].size()},150)});
+
+  // ---------- PDF ----------
+  $('#btn-pdf').addEventListener('click',function(){
+    if(document.activeElement) document.activeElement.blur();
+    var old=document.title;
+    var name=('Preventivo '+(S.doc.numero||'')+' '+(S.to.nome||'')).replace(/[\\/:*?"<>|]+/g,'').trim();
+    document.title=name;
+    window.print();
+    setTimeout(function(){document.title=old},500);
+  });
+
+  // ---------- file ----------
+  $('#btn-save').addEventListener('click',function(){
+    var blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=('preventivo-'+(S.doc.numero||'senza-numero')).replace(/[^\w.-]+/g,'-')+'.json';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+    say('File salvato: lo puoi riaprire con "Apri file"');
+  });
+  $('#btn-open').addEventListener('click',function(){$('#file-open').click()});
+  $('#file-open').addEventListener('change',function(){
+    var f=this.files[0];if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){
+      try{S=merge(defaults(),JSON.parse(r.result));renderAll();save();say('Preventivo aperto')}
+      catch(e){say('Questo file non è un preventivo valido')}
+    };
+    r.readAsText(f);this.value='';
+  });
+  $('#btn-new').addEventListener('click',function(){
+    if(!confirm('Iniziare un nuovo preventivo? Quello attuale verrà sostituito. Se ti serve, prima usa "Salva file".')) return;
+    var keep={from:S.from,logo:S.logo,firme:{nomeFornitore:S.firme.nomeFornitore,fornitore:S.firme.fornitore}};
+    S=defaults();
+    S.items=[{desc:'',det:'',qty:'1',unit:'pz',price:'0',disc:'0'}];
+    S.to={nome:'',dettagli:''};S.doc.oggetto='';S.condizioni='';
+    S=merge(S,keep);
+    renderAll();save();say('Nuovo preventivo: intestazione, logo e firma sono stati mantenuti');
+  });
+
+  function renderAll(){bindFields();bindSettings();renderLogo();renderRows();placeDate();for(var k in pads)pads[k].size()}
+  renderAll();
+  $('#saved').textContent=localStorage.getItem(KEY)?'Salvato':'';
+})();
+</script>
+</body>
+</html>

@@ -19,6 +19,7 @@ public/
   robots.txt
   _headers          header di cache e sicurezza (Netlify, Cloudflare Pages)
 netlify.toml        dice a Netlify di pubblicare la cartella public/
+preventivo.html     strumento per preventivi (non fa parte del sito, non viene pubblicato)
 ```
 
 ## Vederlo in locale
@@ -54,3 +55,10 @@ Poi collega il dominio (es. ferramentaceb.it) dal pannello dell'hosting.
 - **Modulo contatti:** non usa un server; apre il programma di posta del cliente con il testo pronto,
   indirizzato a cebdibonacina@gmail.com.
 - **Orari:** si modificano in `public/index.html` (tabelle) e in `public/js/main.js` (variabile `SLOTS`, minuti dalla mezzanotte).
+
+## Preventivi
+
+`preventivo.html` è uno strumento separato, fuori da `public/`, quindi non va online.
+Aprilo nel browser: ogni testo si modifica cliccandoci sopra, i totali (IVA, ritenuta, bollo) si calcolano da soli,
+le firme si disegnano con mouse o dito. "Esporta PDF" apre la stampa: scegli "Salva come PDF".
+Il lavoro si salva da solo nel browser; "Salva file" crea un .json da riaprire con "Apri file".
