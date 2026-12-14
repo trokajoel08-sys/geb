@@ -191,40 +191,35 @@ section.sec{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--ink)}
   display:grid;grid-template-columns:32px 1fr;gap:4px 20px;padding:24px 0;border-bottom:1px solid var(--rule);
   transition:background-color .25s var(--ease);
 }
-@media (min-width:760px){.svc-row{grid-template-columns:32px minmax(0,1.1fr) minmax(0,1.4fr) 150px;align-items:center;gap:28px;padding:24px 12px}}
+@media (min-width:760px){.svc-row{grid-template-columns:32px minmax(0,1.1fr) minmax(0,1.6fr);align-items:center;gap:28px;padding:24px 12px}}
 .svc-row:hover{background:#fff}
 .svc-ico{grid-row:span 3;width:32px;height:32px;color:var(--ink);transition:color .25s var(--ease)}
 @media (min-width:760px){.svc-ico{grid-row:auto}}
 .svc-row:hover .svc-ico{color:var(--blue)}
 .svc-ico svg{width:32px;height:32px;display:block}
-.svc-row p{color:var(--ink-2);max-width:52ch}}
+.svc-row p{color:var(--ink-2);max-width:52ch}
 
 /* departments index */
-.dept-wrap{display:grid;gap:clamp(32px,5vw,64px)}
-@media (min-width:980px){.dept-wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}}
-.dept{list-style:none;margin:0;padding:0;columns:1;column-gap:48px}
-@media (min-width:640px){.dept{columns:2}}
-.dept li{break-inside:avoid;padding:16px 0;border-bottom:1px solid var(--rule)}
-.dept .row{display:flex;align-items:baseline;gap:8px}
-.dept .row h3{white-space:nowrap}
-.dept .row i{flex:1;border-bottom:2px dotted var(--rule);transform:translateY(-4px)}
-.dept .row span{font-size:.82rem;font-weight:700;font-stretch:112%;color:var(--blue);white-space:nowrap}
-.dept p{font-size:.93rem;color:var(--ink-2);margin-top:4px}
-.ask{background:var(--tab);color:var(--tab-ink);padding:28px;display:grid;gap:16px;border-radius:2px;margin-top:32px}
-.ask h3{font-size:1.5rem;font-stretch:125%;font-weight:800;letter-spacing:-.01em}
-.ask p{font-size:1.02rem;line-height:1.5}
+.dept{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:48px;border-top:2px solid var(--ink)}
+@media (min-width:640px){.dept{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.dept{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dept li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.dept h3{font-size:1.1rem}
+.dept p{font-size:.92rem;color:var(--ink-2);margin-top:4px}
+.brands{margin-top:clamp(40px,5vw,56px);display:grid;gap:12px}
+.brands h3{font-size:1.4rem;font-stretch:118%;font-weight:750;margin-bottom:4px}
+.brands dl{margin:0;display:grid;border-top:2px solid var(--ink)}
+.brands dl div{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid var(--rule)}
+@media (min-width:640px){.brands dl div{grid-template-columns:220px 1fr;align-items:baseline;gap:24px}}
+.brands dt{font-size:.92rem;color:var(--ink-2)}
+.brands dd{margin:0;font-size:1.15rem;font-weight:800;font-stretch:125%;line-height:1.4}
+.ask{background:var(--tab);color:var(--tab-ink);padding:24px 28px;display:grid;gap:16px;border-radius:2px;margin-top:clamp(40px,5vw,56px);align-items:center}
+@media (min-width:800px){.ask{grid-template-columns:1fr auto}}
+.ask h3{font-size:1.4rem;font-stretch:125%;font-weight:800;letter-spacing:-.01em}
+.ask p{font-size:1rem;line-height:1.5;margin-top:4px}
 .btn-ink{background:var(--tab-ink);border-color:var(--tab-ink);color:#fff;justify-self:start}
 .btn-ink:hover{background:#000;border-color:#000;color:#fff}
-.ask-link{font-weight:700;font-stretch:112%;justify-self:start}
-.brands{margin-top:clamp(40px,5vw,56px)}
-.brands h3{font-size:1.4rem;font-stretch:118%;font-weight:750;margin-bottom:16px}
-.brands ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
-@media (min-width:640px){.brands ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1040px){.brands ul{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.brands li{display:grid;gap:4px;padding:16px 16px 16px 0;border-bottom:1px solid var(--rule)}
-.brands li b{font-size:1.25rem;font-weight:800;font-stretch:125%;letter-spacing:-.01em}
-.brands li span{font-size:.85rem;color:var(--ink-2)}
-.brands li.conc span{color:var(--blue);font-weight:600}
+.ask p a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 /* shop / figures */
 .shop{display:grid;gap:clamp(32px,5vw,56px)}
@@ -500,30 +495,32 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
         <h2 class="display" id="h-reparti">Indice dei reparti</h2>
         <p class="lede">Vasto assortimento di utensili elettrici e da taglio, materiale idraulico ed elettrico, minuteria metallica ed elementi di fissaggio.</p>
       </div>
-      <div class="dept-wrap">
-        <ul class="dept">
-          <li><div class="row"><h3>Utensileria</h3><i></i><span>Beta, Gedore, Stanley</span></div><p>Utensili a mano, chiavi e cassette porta utensili</p></li>
-          <li><div class="row"><h3>Utensili da taglio</h3><i></i><span>Sicutool</span></div><p>Utensili da taglio, dischi da taglio e da mola, frese a tazza</p></li>
-          <li><div class="row"><h3>Elettroutensili</h3><i></i><span>Makita</span></div><p>Trapani e utensili elettrici</p></li>
-          <li><div class="row"><h3>Viteria</h3><i></i><span></span></div><p>Viti autoperforanti, viti ad alta resistenza, viti in acciaio inox</p></li>
-          <li><div class="row"><h3>Fissaggio</h3><i></i><span>Fischer, Bossong</span></div><p>Elementi e tasselli di fissaggio, rivetti</p></li>
-          <li><div class="row"><h3>Serrature e lucchetti</h3><i></i><span>Securemme, Rielda</span></div><p>Serrature, cilindri e lucchetti</p></li>
-          <li><div class="row"><h3>Idraulica ed elettrico</h3><i></i><span></span></div><p>Materiale idraulico ed elettrico</p></li>
-          <li><div class="row"><h3>Minuteria metallica</h3><i></i><span>Maurer</span></div><p>Ferramenta e minuteria metallica</p></li>
-          <li><div class="row"><h3>Funi e sollevamento</h3><i></i><span></span></div><p>Fune intrecciata in acciaio, morsetti, tenditori, redance, grilli, golfari, moschettoni</p></li>
-          <li><div class="row"><h3>Lampadine</h3><i></i><span></span></div></li>
-        </ul>
-        <aside class="ask" aria-labelledby="h-ask">
-          <h3 id="h-ask">Prima di venire, chiedi se c'è</h3>
-          <p>Chiama per sapere se un articolo è disponibile prima di venire in negozio.</p>
-          <a class="btn btn-ink" href="tel:+390341422461"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>Chiama 0341 422461</a>
-          <a class="ask-link" href="#richiesta">Oppure scrivi una richiesta</a>
-        </aside>
-      </div>
+      <ul class="dept">
+        <li><h3>Utensileria</h3><p>Utensili a mano, chiavi e cassette porta utensili</p></li>
+        <li><h3>Utensili da taglio</h3><p>Dischi da taglio e da mola, frese a tazza</p></li>
+        <li><h3>Elettroutensili</h3><p>Trapani e utensili elettrici</p></li>
+        <li><h3>Viteria</h3><p>Viti autoperforanti, ad alta resistenza, in acciaio inox</p></li>
+        <li><h3>Fissaggio</h3><p>Tasselli, elementi di fissaggio, rivetti</p></li>
+        <li><h3>Serrature e lucchetti</h3><p>Serrature, cilindri e lucchetti</p></li>
+        <li><h3>Idraulica ed elettrico</h3><p>Materiale idraulico ed elettrico</p></li>
+        <li><h3>Minuteria metallica</h3><p>Ferramenta e minuteria</p></li>
+        <li><h3>Funi e sollevamento</h3><p>Fune in acciaio, morsetti, tenditori, grilli, golfari</p></li>
+        <li><h3>Lampadine</h3></li>
+      </ul>
       <div class="brands" aria-labelledby="h-brands">
         <h3 id="h-brands">Marchi al banco</h3>
-        <ul><li class="conc"><b>Securemme</b><span>Concessionario autorizzato</span></li><li class="conc"><b>Rielda</b><span>Concessionario autorizzato</span></li><li class="conc"><b>Gedore</b><span>Concessionario autorizzato</span></li><li><b>Beta</b><span>Utensileria</span></li><li><b>Makita</b><span>Elettroutensili</span></li><li><b>Fischer</b><span>Fissaggio</span></li><li><b>Bossong</b><span>Fissaggio</span></li><li><b>Sicutool</b><span>Utensili da taglio</span></li><li><b>Maurer</b><span>Ferramenta</span></li><li><b>Stanley</b><span>Utensili a mano</span></li></ul>
+        <dl>
+          <div><dt>Concessionari autorizzati</dt><dd>Securemme · Rielda · Gedore</dd></div>
+          <div><dt>Altri marchi</dt><dd>Beta · Stanley · Makita · Fischer · Bossong · Sicutool · Maurer</dd></div>
+        </dl>
       </div>
+      <aside class="ask" aria-labelledby="h-ask">
+        <div>
+          <h3 id="h-ask">Prima di venire, chiedi se c'è</h3>
+          <p>Chiama per sapere se un articolo è disponibile, oppure <a href="#richiesta">scrivi una richiesta</a></p>
+        </div>
+        <a class="btn btn-ink" href="tel:+390341422461"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>Chiama 0341 422461</a>
+      </aside>
     </div>
   </section>
 
