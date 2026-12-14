@@ -64,7 +64,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 
 /* type */
 .display{font-stretch:125%;font-weight:800;letter-spacing:-.025em;line-height:.98;margin:0}
-h1.display{font-size:clamp(2.3rem,4.7vw,4.3rem);font-stretch:116%;text-wrap:balance}
+h1.display{font-size:clamp(2.3rem,4.4vw,4.1rem);font-stretch:116%;text-wrap:balance}
 h2.display{font-size:clamp(2rem,4.2vw,3.4rem);text-wrap:balance}
 h3{font-stretch:112%;font-weight:750;font-size:1.15rem;line-height:1.2;margin:0}
 p{margin:0}
@@ -129,8 +129,8 @@ p{margin:0}
 /* hero */
 .hero{padding:clamp(28px,5vw,64px) 0 clamp(48px,7vw,96px)}
 .hero-grid{display:grid;gap:clamp(32px,5vw,64px)}
-@media (min-width:980px){.hero-grid{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);align-items:start}.hero .plate{margin-top:8px}}
-.hero-copy{display:grid;gap:24px}
+@media (min-width:980px){.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}}
+.hero-copy{display:grid;gap:24px;align-content:start}
 .hours-plate{background:var(--blue);color:#fff;padding:24px;display:grid;gap:16px;border-radius:2px}
 .status{display:grid;gap:4px}
 .status-line{display:flex;align-items:center;gap:12px}
@@ -166,8 +166,8 @@ p{margin:0}
 .key-svg .lbl{font-family:"Archivo",sans-serif;font-size:21px;font-weight:700;font-stretch:112%;fill:var(--ink)}
 .key-svg .lbl-s{font-family:"Archivo",sans-serif;font-size:17px;font-weight:500;fill:var(--ink-2)}
 .key-svg .lbl-b{font-family:"Archivo",sans-serif;font-size:17px;font-weight:700;fill:var(--blue)}
-.plate-foot{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:end;border-top:1px solid var(--rule);padding:16px clamp(12px,2vw,24px)}
-.plate-foot img{width:120px;height:160px;object-fit:cover;border:1px solid var(--ink)}
+.plate-foot{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--rule);padding:16px clamp(12px,2vw,24px)}
+.plate-foot img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 42%;border:1px solid var(--ink)}
 @media (prefers-reduced-motion:no-preference){
   .draw .ln,.draw .thin{stroke-dasharray:var(--len,1200);stroke-dashoffset:var(--len,1200);animation:draw 1.6s var(--ease) forwards}
   .draw .thin{animation-delay:.5s}
