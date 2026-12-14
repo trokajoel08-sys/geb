@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contratto · JU HUB</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/documenti.css">
+<link rel="stylesheet" href="css/contratto.css">
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="ju">JU <b>HUB</b></span>
+    <span class="doc-kind">Contratto</span>
+    <button class="b b-main" type="button" id="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Esporta PDF</button>
+    <a class="b" href="preventivo.html">Apri il preventivo</a>
+    <span class="sp"></span>
+    <span class="saved" id="saved" aria-live="polite"></span>
+    <button class="b" type="button" id="btn-save">Salva file</button>
+    <button class="b" type="button" id="btn-open">Apri file</button>
+    <button class="b" type="button" id="btn-reset">Ripristina modello</button>
+  </div>
+</div>
+
+<div class="layout">
+  <main class="sheet" id="sheet">
+
+    <header class="c-head">
+      <div>
+        <span class="ju">JU <b>HUB</b></span>
+        <div class="c-who"><span class="f" data-f="prest_nome"></span> · <span class="f" data-f="prest_tel"></span> · <span class="f" data-f="prest_email"></span></div>
+      </div>
+      <div class="c-meta">
+        <div><span class="k">Contratto n.</span> <span class="num f" data-f="num"></span></div>
+        <div><span class="k">Data</span> <span class="num f" data-f="data" data-fmt="data"></span></div>
+      </div>
+    </header>
+
+    <h1 class="c-title pre" contenteditable data-bind="titolo" data-ph="Titolo del contratto"></h1>
+    <p class="c-sub pre" contenteditable data-bind="sottotitolo" data-ph="Sottotitolo"></p>
+
+    <section class="parti" aria-label="Le parti">
+      <div class="parte">
+        <div class="lbl">Prestatore</div>
+        <div class="nome"><span class="f" data-f="prest_nome" data-ph="Nome e cognome"></span></div>
+        <div class="riga">Nato a e il: <span class="f" data-f="prest_nascita" data-ph="luogo e data"></span></div>
+        <div class="riga">Residente in: <span class="f" data-f="prest_residenza" data-ph="indirizzo"></span></div>
+        <div class="riga">Codice fiscale: <span class="f" data-f="prest_cf" data-ph="codice fiscale"></span></div>
+        <div class="riga">Tel. e WhatsApp <span class="f" data-f="prest_tel"></span> · <span class="f" data-f="prest_email"></span></div>
+        <div class="riga">Lavoratore autonomo occasionale, senza partita IVA</div>
+      </div>
+      <div class="parte">
+        <div class="lbl">Committente</div>
+        <div class="nome"><span class="f" data-f="comm_nome" data-ph="Ragione sociale"></span></div>
+        <div class="riga">Sede: <span class="f" data-f="comm_sede" data-ph="indirizzo"></span></div>
+        <div class="riga">P. IVA <span class="f" data-f="comm_piva" data-ph="partita IVA"></span></div>
+        <div class="riga">Rappresentato da: <span class="f" data-f="comm_titolare" data-ph="nome del titolare"></span></div>
+        <div class="riga"><span class="f" data-f="comm_contatti" data-ph="telefono · email"></span></div>
+      </div>
+    </section>
+
+    <section class="breve" aria-labelledby="h-breve">
+      <h2 id="h-breve">In breve</h2>
+      <div class="body" id="breve"></div>
+    </section>
+
+    <table class="soldi" id="soldi"><caption>Quanto costa, voce per voce</caption><tbody></tbody></table>
+
+    <div id="articoli"></div>
+    <button class="add-art no-print" type="button" id="add-art">+ Aggiungi un articolo</button>
+
+    <p class="allegato pre" contenteditable data-bind="allegato" data-ph="Allegati (facoltativo)" data-hide-empty></p>
+
+    <p class="luogo">Luogo e data: <span class="f" data-f="luogo" data-ph="luogo"></span>, <span class="f" data-f="data" data-fmt="data"></span></p>
+    <section class="firme">
+      <div class="sign" data-sign="prestatore">
+        <div class="lbl">Il Prestatore</div>
+        <div class="pad"><canvas aria-label="Firma del Prestatore: disegna con mouse o dito"></canvas><span class="pad-hint">Firma qui con mouse o dito</span><img class="sig-img" alt="" hidden></div>
+        <div class="who"><span class="f" data-f="prest_nome"></span></div>
+        <div class="tools"><button type="button" data-act="clear">Cancella</button><button type="button" data-act="upload">Carica immagine</button></div>
+      </div>
+      <div class="sign" data-sign="committente">
+        <div class="lbl">Il Committente</div>
+        <div class="pad"><canvas aria-label="Firma del Committente: disegna con mouse o dito"></canvas><span class="pad-hint">Firma qui con mouse o dito</span><img class="sig-img" alt="" hidden></div>
+        <div class="who"><span class="f" data-f="comm_titolare"></span> per <span class="f" data-f="comm_nome"></span></div>
+        <div class="tools"><button type="button" data-act="clear">Cancella</button><button type="button" data-act="upload">Carica immagine</button></div>
+      </div>
+    </section>
+
+    <section class="approva">
+      <div class="ab" id="approva"></div>
+      <div class="firme">
+        <div></div>
+        <div class="sign" data-sign="approvazione">
+          <div class="lbl">Il Committente, per approvazione specifica</div>
+          <div class="pad"><canvas aria-label="Seconda firma del Committente: disegna con mouse o dito"></canvas><span class="pad-hint">Firma qui con mouse o dito</span><img class="sig-img" alt="" hidden></div>
+          <div class="who"><span class="f" data-f="comm_titolare"></span></div>
+          <div class="tools"><button type="button" data-act="clear">Cancella</button><button type="button" data-act="upload">Carica immagine</button></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="c-foot"><span>JU HUB · <span class="f" data-f="prest_nome"></span></span><span>Contratto n. <span class="f" data-f="num"></span></span></footer>
+  </main>
+
+  <aside class="panel" aria-label="Dati del contratto">
+    <h2>Contratto</h2>
+    <div class="row2">
+      <label>Numero<input type="text" data-k="num"></label>
+      <label>Data<input type="date" data-k="data"></label>
+    </div>
+    <label>Preventivo collegato n.<input type="text" data-k="prev_num"></label>
+
+    <hr><h2>Prestatore (tu)</h2>
+    <label>Nome e cognome<input type="text" data-k="prest_nome"></label>
+    <label>Luogo e data di nascita<input type="text" data-k="prest_nascita" placeholder="Lecco, 1 gennaio 2000"></label>
+    <label>Residenza<input type="text" data-k="prest_residenza" placeholder="Via, numero, CAP, città"></label>
+    <label>Codice fiscale<input type="text" data-k="prest_cf" autocapitalize="characters"></label>
+    <label>Telefono<input type="text" data-k="prest_tel"></label>
+    <label>Email<input type="text" data-k="prest_email"></label>
+    <label>IBAN per i pagamenti<input type="text" data-k="iban" autocapitalize="characters"></label>
+
+    <hr><h2>Committente</h2>
+    <label>Ragione sociale<input type="text" data-k="comm_nome"></label>
+    <label>Titolare che firma<input type="text" data-k="comm_titolare"></label>
+    <label>Sede<input type="text" data-k="comm_sede"></label>
+    <label>Partita IVA<input type="text" data-k="comm_piva"></label>
+    <label>Telefono ed email<input type="text" data-k="comm_contatti"></label>
+
+    <hr><h2>Soldi</h2>
+    <label>Compenso lordo (€)<input type="text" inputmode="decimal" data-k="lordo" data-type="money"></label>
+    <div class="row2">
+      <label>Acconto %<input type="number" min="0" max="100" data-k="acconto"></label>
+      <label>Tariffa extra €/ora<input type="text" inputmode="decimal" data-k="tariffa" data-type="money"></label>
+    </div>
+    <label class="chk"><input type="checkbox" data-k="ritenuta"> Ritenuta d'acconto (il Committente ha partita IVA)</label>
+    <label>Ritenuta %<input type="number" min="0" max="100" data-k="rit"></label>
+    <label>Marca da bollo a carico del
+      <select data-k="bollo"><option>Committente</option><option>Prestatore</option></select>
+    </label>
+    <label>Come si paga<input type="text" data-k="pagamento"></label>
+
+    <hr><h2>Tempi e garanzie</h2>
+    <div class="row2">
+      <label>Giorni lavorativi<input type="number" min="1" data-k="giorni"></label>
+      <label>Giri di modifiche<input type="number" min="0" data-k="revisioni"></label>
+    </div>
+    <label>Garanzia (giorni)<input type="number" min="0" data-k="garanzia"></label>
+
+    <hr><h2>Assistenza</h2>
+    <label class="chk"><input type="checkbox" data-k="assist"> Assistenza dopo la consegna</label>
+    <div class="row2">
+      <label>€ al mese<input type="text" inputmode="decimal" data-k="canone" data-type="money"></label>
+      <label>Mesi<input type="number" min="1" data-k="durata"></label>
+    </div>
+    <div class="row2">
+      <label>Ore incluse al mese<input type="text" data-k="oreAssist"></label>
+      <label>Preavviso (giorni)<input type="number" min="0" data-k="preavviso"></label>
+    </div>
+
+    <hr><h2>Costi esterni (stima)</h2>
+    <label>Dominio<input type="text" data-k="dominio"></label>
+    <label>Hosting<input type="text" data-k="hosting"></label>
+
+    <hr><h2>Firma</h2>
+    <div class="row2">
+      <label>Luogo<input type="text" data-k="luogo"></label>
+      <label>Foro<input type="text" data-k="foro"></label>
+    </div>
+    <hr>
+    <p class="hint">I dati di questo pannello si aggiornano in tutto il contratto. Clicca su titoli e testi degli articoli per modificarli. I campi vuoti escono nel PDF come una riga da compilare a mano.</p>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/comune.js"></script>
+<script src="js/contratto.js"></script>
+</body>
+</html>

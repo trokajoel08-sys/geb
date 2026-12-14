@@ -19,7 +19,7 @@ public/
   robots.txt
   _headers          header di cache e sicurezza (Netlify, Cloudflare Pages)
 netlify.toml        dice a Netlify di pubblicare la cartella public/
-preventivo.html     strumento per preventivi (non fa parte del sito, non viene pubblicato)
+documenti/          preventivo e contratto JU HUB (non fanno parte del sito, non vengono pubblicati)
 ```
 
 ## Vederlo in locale
@@ -56,9 +56,19 @@ Poi collega il dominio (es. ferramentaceb.it) dal pannello dell'hosting.
   indirizzato a cebdibonacina@gmail.com.
 - **Orari:** si modificano in `public/index.html` (tabelle) e in `public/js/main.js` (variabile `SLOTS`, minuti dalla mezzanotte).
 
-## Preventivi
+## Preventivo e contratto
 
-`preventivo.html` è uno strumento separato, fuori da `public/`, quindi non va online.
-Aprilo nel browser: ogni testo si modifica cliccandoci sopra, i totali (IVA, ritenuta, bollo) si calcolano da soli,
-le firme si disegnano con mouse o dito. "Esporta PDF" apre la stampa: scegli "Salva come PDF".
-Il lavoro si salva da solo nel browser; "Salva file" crea un .json da riaprire con "Apri file".
+La cartella `documenti/` contiene due strumenti di JU HUB, fuori da `public/`, quindi non vanno online:
+
+```
+documenti/
+  preventivo.html   preventivo modificabile con totali automatici
+  contratto.html    contratto per il sito, con riepilogo dei costi e articoli modificabili
+  css/              documenti.css (comune), preventivo.css, contratto.css
+  js/               comune.js (firme, salvataggio, PDF), preventivo.js, contratto.js
+  fonts/            Instrument Sans, JetBrains Mono, Space Grotesk
+```
+
+Aprili nel browser: ogni testo si modifica cliccandoci sopra, i calcoli (ritenuta, netto, acconto, saldo)
+si aggiornano da soli, le firme si disegnano con mouse o dito. "Esporta PDF" apre la stampa: scegli
+"Salva come PDF". Il lavoro si salva da solo nel browser; "Salva file" crea un .json da riaprire con "Apri file".

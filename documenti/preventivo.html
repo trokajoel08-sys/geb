@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preventivo · JU HUB</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/documenti.css">
+<link rel="stylesheet" href="css/preventivo.css">
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="ju">JU <b>HUB</b></span>
+    <span class="doc-kind">Preventivo</span>
+    <button class="b b-main" type="button" id="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Esporta PDF</button>
+    <button class="b" type="button" id="btn-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Aggiungi riga</button>
+    <a class="b" href="contratto.html">Apri il contratto</a>
+    <span class="sp"></span>
+    <span class="saved" id="saved" aria-live="polite"></span>
+    <button class="b" type="button" id="btn-save">Salva file</button>
+    <button class="b" type="button" id="btn-open">Apri file</button>
+    <button class="b" type="button" id="btn-new">Nuovo preventivo</button>
+  </div>
+</div>
+
+<div class="layout">
+  <main class="sheet" id="sheet">
+
+    <header class="head">
+      <div class="from">
+        <div class="logo-slot" id="logo-slot"></div>
+        <div class="from-name pre" contenteditable data-bind="from.nome" data-ph="Il tuo nome"></div>
+        <div class="from-det pre" contenteditable data-bind="from.dettagli" data-ph="Indirizzo · Codice fiscale · Telefono · Email"></div>
+      </div>
+      <div class="doc-title">
+        <div class="t" contenteditable data-bind="doc.titolo" data-ph="Preventivo"></div>
+        <dl class="meta">
+          <dt>Numero</dt><dd><input type="text" data-bind="doc.numero" aria-label="Numero del preventivo"></dd>
+          <dt>Data</dt><dd><input type="date" data-bind="doc.data" aria-label="Data" class="screen-only"><span class="print-only" id="date-text"></span></dd>
+          <dt>Validità</dt><dd><input type="text" data-bind="doc.validita" aria-label="Validità"></dd>
+        </dl>
+      </div>
+    </header>
+
+    <section class="parties">
+      <div>
+        <div class="lbl">Cliente</div>
+        <div class="to-name pre" contenteditable data-bind="to.nome" data-ph="Nome del cliente"></div>
+        <div class="to-det pre" contenteditable data-bind="to.dettagli" data-ph="Indirizzo · P. IVA · Email"></div>
+      </div>
+      <div>
+        <div class="lbl" contenteditable data-bind="extra.titolo" data-ph="Altro (facoltativo)"></div>
+        <div class="to-det pre" contenteditable data-bind="extra.testo" data-ph="Riferimento, referente, luogo dei lavori…"></div>
+      </div>
+    </section>
+
+    <div class="subject">
+      <div class="lbl">Oggetto</div>
+      <div class="v pre" contenteditable data-bind="doc.oggetto" data-ph="Oggetto del preventivo"></div>
+    </div>
+
+    <div class="items-scroll"><table class="items" id="items">
+      <thead>
+        <tr>
+          <th class="c-idx">#</th>
+          <th>Descrizione</th>
+          <th class="c-qty n">Qtà</th>
+          <th class="c-unit">U.M.</th>
+          <th class="c-price n">Prezzo</th>
+          <th class="c-disc n">Sconto</th>
+          <th class="c-tot n">Importo</th>
+          <th class="c-act"><span class="sr">Azioni</span></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <button class="add-row" type="button" id="add-row">+ Aggiungi una voce</button>
+
+    <div class="sum-wrap">
+      <div>
+        <div class="block" style="margin-top:0" data-hide-empty>
+          <div class="lbl">Note</div>
+          <div class="v pre" contenteditable data-bind="note" data-ph="Note per il cliente (facoltativo)"></div>
+        </div>
+        <div class="block" data-hide-empty>
+          <div class="lbl">Condizioni</div>
+          <div class="v pre" contenteditable data-bind="condizioni" data-ph="Pagamento, tempi di consegna, cosa è escluso…"></div>
+        </div>
+      </div>
+      <div>
+        <div class="totals" id="totals"></div>
+        <div class="legal-note pre" contenteditable data-bind="notaFiscale" data-ph="Nota fiscale"></div>
+      </div>
+    </div>
+
+    <p class="place">Luogo e data: <span contenteditable data-bind="luogo" data-ph="Luogo"></span>, <span id="place-date"></span></p>
+
+    <section class="signs">
+      <div class="sign" data-sign="fornitore">
+        <div class="lbl" contenteditable data-bind="firme.titoloFornitore"></div>
+        <div class="pad"><canvas aria-label="Firma di chi fa il preventivo: disegna con mouse o dito"></canvas><span class="pad-hint">Firma qui con mouse o dito</span><img class="sig-img" alt="" hidden></div>
+        <div class="who" contenteditable data-bind="firme.nomeFornitore" data-ph="Nome e cognome"></div>
+        <div class="tools"><button type="button" data-act="clear">Cancella</button><button type="button" data-act="upload">Carica immagine</button></div>
+      </div>
+      <div class="sign" data-sign="cliente">
+        <div class="lbl" contenteditable data-bind="firme.titoloCliente"></div>
+        <div class="pad"><canvas aria-label="Firma del cliente: disegna con mouse o dito"></canvas><span class="pad-hint">Firma qui con mouse o dito</span><img class="sig-img" alt="" hidden></div>
+        <div class="who" contenteditable data-bind="firme.nomeCliente" data-ph="Nome e cognome"></div>
+        <div class="tools"><button type="button" data-act="clear">Cancella</button><button type="button" data-act="upload">Carica immagine</button></div>
+      </div>
+    </section>
+
+    <div class="foot-note pre" contenteditable data-bind="piede" data-ph="Piè di pagina (facoltativo)"></div>
+  </main>
+
+  <aside class="panel" aria-label="Impostazioni">
+    <h2>Tasse</h2>
+    <button class="bl" type="button" id="btn-occ">Prestazione occasionale (senza partita IVA)</button>
+    <button class="bl" type="button" id="btn-forf">Regime forfettario (con partita IVA)</button>
+    <p class="hint">Il primo è il tuo caso oggi: niente IVA, ritenuta del 20% se il cliente ha partita IVA, marca da bollo sopra 77,47 €.</p>
+    <hr>
+    <label>IVA %
+      <input type="number" min="0" max="100" step="1" data-set="iva">
+    </label>
+    <label class="chk"><input type="checkbox" data-set="ritenuta"> Ritenuta d'acconto</label>
+    <label>Ritenuta %
+      <input type="number" min="0" max="100" step="1" data-set="ritPerc">
+    </label>
+    <label class="chk"><input type="checkbox" data-set="bollo"> Marca da bollo (2 €)</label>
+    <hr>
+    <label class="chk"><input type="checkbox" data-set="mostraSconto"> Colonna sconto</label>
+    <hr>
+    <h2>Logo</h2>
+    <p class="hint">Senza logo caricato in alto compare la scritta JU HUB.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="bl" type="button" id="btn-logo">Carica logo</button>
+      <button class="bl" type="button" id="btn-logo-del">Torna a JU HUB</button>
+    </div>
+    <hr>
+    <p class="hint">Clicca su qualsiasi testo del foglio per modificarlo. Tutto si salva da solo in questo browser. Per il PDF scegli "Salva come PDF" nella finestra di stampa.</p>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/comune.js"></script>
+<script src="js/preventivo.js"></script>
+</body>
+</html>

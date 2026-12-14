@@ -1,0 +1,117 @@
+/* JU HUB · documenti (preventivo, contratto). Token dal DESIGN.md di JU-HUB, tema chiaro. */
+
+@font-face{font-family:"Instrument Sans";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/instrument-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:500;font-style:normal;font-display:swap;src:url("../fonts/instrument-sans-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/instrument-sans-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-style:normal;font-display:swap;src:url("../fonts/space-grotesk-latin-700-normal.woff2") format("woff2")}
+
+:root{
+  --ju-black:#0D0D0F;--ju-vanilla:#F3EAD8;
+  --primary:#C8282B;--primary-text:#B01E21;--primary-hover:#B02225;--on-primary:#FFFFFF;
+  --primary-container:#FFDAD5;
+  --surface:#FBF6EC;--sc-lowest:#FFFFFF;--sc-low:#F7F0E2;--sc:#F3EAD8;--sc-high:#EDE3CF;--sc-highest:#E6DAC4;
+  --on-surface:#16140F;--on-surface-variant:#4E473B;--muted:#6E6656;
+  --outline:#7F7768;--outline-variant:#D4C9B5;
+  --ok:#2F6B3A;
+  --r-xs:4px;--r-s:8px;--r-m:12px;--r-l:16px;
+  --ease:cubic-bezier(0.2,0,0,1);--d-s:150ms;--d-m:300ms;
+  --font:"Instrument Sans",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --font-brand:"Space Grotesk",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sc-high);color:var(--on-surface);font-family:var(--font);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.mono,.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* firma JU HUB */
+.ju{font-family:var(--font-brand);font-weight:700;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:4px;line-height:1}
+.ju b{font-weight:700;background:var(--primary);color:var(--on-primary);padding:2px 5px 3px;border-radius:3px}
+
+/* ---------- barra (solo schermo) ---------- */
+.bar{position:sticky;top:0;z-index:10;background:var(--ju-black);color:var(--ju-vanilla)}
+.bar-in{max-width:1200px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:60px}
+.bar .ju{font-size:1.05rem;margin-right:8px}
+.bar .doc-kind{font-size:.92rem;color:#CEC5B3;margin-right:12px}
+.bar .sp{flex:1}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border:1px solid rgba(243,234,216,.28);background:transparent;color:var(--ju-vanilla);padding:8px 14px;border-radius:var(--r-s);font-weight:500;font-size:.9rem;white-space:nowrap;transition:background-color var(--d-s) var(--ease),border-color var(--d-s) var(--ease)}
+.b:hover{background:rgba(243,234,216,.08);border-color:rgba(243,234,216,.55)}
+.b-main{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.b-main:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
+.b svg{width:16px;height:16px}
+.b:focus-visible,.bl:focus-visible,.mini:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.saved{font-size:.82rem;color:#A69E8E;min-width:64px}
+.bar a.b{text-decoration:none}
+
+.layout{max-width:1200px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+@media (min-width:1080px){.layout{grid-template-columns:minmax(0,1fr) 288px}}
+
+/* pannello impostazioni */
+.panel{background:var(--sc-lowest);border-radius:var(--r-l);padding:16px;display:grid;gap:12px;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
+.panel h2{font-size:.95rem;margin:4px 0 0;font-weight:600}
+.panel label{display:grid;gap:4px;font-size:.84rem;font-weight:500;color:var(--on-surface-variant)}
+.panel input[type=text],.panel input[type=number],.panel input[type=date],.panel select,.panel textarea{border:1px solid var(--outline-variant);border-radius:var(--r-s);padding:8px 10px;width:100%;background:var(--sc-lowest);min-height:40px;transition:border-color var(--d-s) var(--ease)}
+.panel input:focus,.panel select:focus,.panel textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-container)}
+.panel .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.panel .chk{display:flex;gap:8px;align-items:flex-start;font-weight:500;color:var(--on-surface);font-size:.9rem}
+.panel .chk input{margin-top:4px;accent-color:var(--primary)}
+.panel .hint{font-size:.8rem;color:var(--muted);margin:0}
+.panel hr{border:0;border-top:1px solid var(--outline-variant);margin:4px 0}
+.bl{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border:1px solid var(--outline-variant);background:var(--sc-lowest);color:var(--on-surface);padding:8px 12px;border-radius:var(--r-s);font-weight:500;font-size:.88rem;transition:border-color var(--d-s) var(--ease),background-color var(--d-s) var(--ease)}
+.bl:hover{border-color:var(--outline);background:var(--sc-low)}
+
+/* ---------- foglio A4 ---------- */
+.sheet{background:var(--sc-lowest);width:100%;max-width:210mm;margin:0 auto;padding:16mm 15mm 14mm;border-radius:var(--r-xs);box-shadow:0 1px 2px rgba(60,45,20,.22),0 2px 6px 2px rgba(60,45,20,.1)}
+@media (max-width:640px){.sheet{padding:24px 18px}}
+
+[contenteditable]{outline:none;border-radius:var(--r-xs);transition:background-color var(--d-s) var(--ease),box-shadow var(--d-s) var(--ease);word-break:break-word}
+[contenteditable="true"],[contenteditable=""]{cursor:text}
+[contenteditable]:not([contenteditable="false"]):hover{background:var(--sc-low)}
+[contenteditable]:not([contenteditable="false"]):focus{background:var(--sc-low);box-shadow:0 0 0 2px var(--primary)}
+.pre{white-space:pre-wrap}
+[contenteditable]:empty::before{content:attr(data-ph);color:var(--muted)}
+.lbl{font-size:.75rem;font-weight:500;color:var(--muted);margin-bottom:4px}
+
+/* firme */
+.sign .pad{position:relative;border-bottom:1px solid var(--on-surface);height:96px;margin-top:6px;touch-action:none}
+.sign canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;border-radius:var(--r-xs)}
+.sign .pad:hover canvas{background:var(--sc-low)}
+.sign .pad-hint{position:absolute;inset:0;display:grid;place-items:center;font-size:.8rem;color:var(--muted);pointer-events:none}
+.sig-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left center;display:none}
+.sign .who{font-size:.86rem;margin-top:6px}
+.sign .tools{display:flex;gap:6px;margin-top:6px}
+.sign .tools button{border:1px solid var(--outline-variant);background:var(--sc-lowest);border-radius:var(--r-s);font-size:.78rem;padding:4px 10px;min-height:32px;color:var(--on-surface-variant)}
+.sign .tools button:hover{border-color:var(--outline);color:var(--on-surface)}
+
+.mini{border:0;background:transparent;width:28px;height:28px;border-radius:var(--r-xs);display:grid;place-items:center;color:var(--on-surface-variant);padding:0}
+.mini:hover{background:var(--sc);color:var(--on-surface)}
+.mini.del:hover{color:var(--primary-text)}
+.mini svg{width:14px;height:14px}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,12px);background:var(--ju-black);color:var(--ju-vanilla);padding:10px 16px;border-radius:var(--r-s);font-size:.9rem;opacity:0;pointer-events:none;transition:opacity var(--d-s) var(--ease),transform var(--d-m) var(--ease);z-index:30}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.print-only{display:none}
+
+/* ---------- stampa / PDF ---------- */
+@page{size:A4;margin:12mm 12mm 14mm}
+@media print{
+  html,body{background:#fff}
+  body{font-size:10pt}
+  .bar,.panel,.no-print,.sign .tools,.pad-hint,.toast{display:none!important}
+  .layout{display:block;padding:0;max-width:none}
+  .sheet{box-shadow:none;max-width:none;padding:0;margin:0;border-radius:0}
+  [contenteditable]:empty::before{content:none}
+  [contenteditable],input{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+  .is-empty,.screen-only{display:none!important}
+  .print-only{display:inline!important}
+  .sign canvas{display:none!important}
+  .sig-img:not([hidden]){display:block!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
