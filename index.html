@@ -50,7 +50,7 @@ body{
   margin:0;background:var(--paper);color:var(--ink);
   font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.55;
   font-variant-numeric:tabular-nums;
-  -webkit-font-smoothing:antialiased;
+  -webkit-font-smoothing:antialiased;overflow-x:clip;
 }
 ::selection{background:var(--blue);color:#fff}
 img{display:block;max-width:100%}
@@ -71,9 +71,9 @@ p{margin:0}
 
 /* logo */
 .logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
-.logo-sq{display:flex;gap:3px}
+.logo-sq{display:flex;gap:4px}
 .logo-sq span{
-  width:30px;height:30px;background:var(--blue);color:#fff;display:grid;place-items:center;
+  width:32px;height:32px;background:var(--blue);color:#fff;display:grid;place-items:center;
   font-weight:800;font-stretch:100%;font-size:22px;line-height:1;letter-spacing:0;
 }
 .logo-name{font-size:.78rem;line-height:1.15;font-weight:600;color:var(--ink-2)}
@@ -83,14 +83,14 @@ p{margin:0}
 .top{position:sticky;top:0;z-index:30;background:rgba(246,247,248,.94);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--rule)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
 .nav{display:none;gap:28px;font-weight:600;font-size:.95rem}
-.nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+.nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;transition:border-color .2s var(--ease)}
 .nav a:hover{border-color:var(--blue)}
 @media (min-width:900px){.nav{display:flex}}
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
   font:inherit;font-weight:700;font-stretch:112%;text-decoration:none;cursor:pointer;
   border:2px solid var(--ink);background:transparent;color:var(--ink);
-  padding:12px 20px;border-radius:2px;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s;
+  padding:12px 20px;border-radius:2px;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease);
 }
 .btn:hover{background:var(--ink);color:var(--paper)}
 .btn svg{width:18px;height:18px;flex:none}
@@ -100,26 +100,27 @@ p{margin:0}
 .btn-paper:hover{background:#fff;border-color:#fff;color:var(--blue-deep)}
 .btn-line-paper{border-color:rgba(255,255,255,.55);color:#fff}
 .btn-line-paper:hover{background:rgba(255,255,255,.12);color:#fff;border-color:#fff}
-.btn-sm{padding:9px 14px;font-size:.92rem}
+.btn-sm{padding:8px 16px;font-size:.92rem}
 .top .btn-sm{display:none}
 @media (min-width:560px){.top .btn-sm{display:inline-flex}}
 
 /* thumb index tabs */
-.tabs{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:25;display:none;flex-direction:column;gap:3px}
+.tabs{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:25;display:none;flex-direction:column;gap:4px}
 @media (min-width:1100px){.tabs{display:flex}}
 .tabs a{
   writing-mode:vertical-rl;text-decoration:none;
   font-weight:700;font-stretch:112%;font-size:.8rem;letter-spacing:.02em;
-  background:var(--paper-2);color:var(--ink-2);padding:16px 10px;border:1px solid var(--rule);border-right:0;
-  border-radius:3px 0 0 3px;width:36px;transition:width .25s var(--ease),background .2s,color .2s;
+  background:var(--paper-2);color:var(--ink-2);padding:16px 12px;border:1px solid var(--rule);border-right:0;
+  border-radius:4px 0 0 4px;width:44px;transform:translateX(8px);
+  transition:transform .25s var(--ease),background-color .2s,color .2s;
 }
-.tabs a:hover{width:42px;color:var(--ink)}
-.tabs a[aria-current="true"]{background:var(--tab);color:var(--tab-ink);border-color:#D6A91F;width:44px}
+.tabs a:hover{transform:translateX(4px);color:var(--ink)}
+.tabs a[aria-current="true"]{background:var(--tab);color:var(--tab-ink);border-color:#D6A91F;transform:translateX(0)}
 
 /* sign strip */
 .strip{border-bottom:1px solid var(--rule)}
-.strip .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:10px;padding-bottom:10px;font-size:.78rem;font-weight:700;font-stretch:112%;color:var(--ink-2)}
-.strip span+span::before{content:"";display:inline-block;width:4px;height:4px;background:var(--blue);margin:0 14px 2px 0;vertical-align:middle}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:12px;padding-bottom:12px;font-size:.78rem;font-weight:700;font-stretch:112%;color:var(--ink-2)}
+.strip span+span::before{content:"";display:inline-block;width:4px;height:4px;background:var(--blue);margin:0 12px 2px 0;vertical-align:middle}
 .strip span+span{margin-left:-4px}
 
 /* hero */
@@ -127,25 +128,25 @@ p{margin:0}
 .hero-grid{display:grid;gap:clamp(32px,5vw,64px)}
 @media (min-width:980px){.hero-grid{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);align-items:start}.hero .plate{margin-top:8px}}
 .hero-copy{display:grid;gap:24px}
-.hours-plate{background:var(--blue);color:#fff;padding:24px;display:grid;gap:18px;border-radius:2px}
+.hours-plate{background:var(--blue);color:#fff;padding:24px;display:grid;gap:16px;border-radius:2px}
 .status{display:flex;align-items:center;gap:12px;font-weight:800;font-stretch:118%;font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.1}
-.status-dot{width:14px;height:14px;border-radius:50%;background:#9DB4D6;flex:none;box-shadow:0 0 0 4px rgba(255,255,255,.16)}
+.status-dot{width:12px;height:12px;border-radius:50%;background:#9DB4D6;flex:none;border:2px solid #fff}
 .status[data-open="true"] .status-dot{background:#5BE08E}
 .status[data-open="false"] .status-dot{background:#FF9A80}
 .status small{display:block;font-size:.95rem;font-weight:500;font-stretch:100%;color:var(--blue-ink);margin-top:4px}
-.plate-rows{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:.98rem;border-top:1px solid rgba(255,255,255,.25);padding-top:14px}
+.plate-rows{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:.98rem;border-top:1px solid rgba(255,255,255,.25);padding-top:16px}
 .plate-rows dt{font-weight:700;font-stretch:112%}
 .plate-rows dd{margin:0;color:var(--blue-ink)}
-.plate-actions{display:flex;flex-wrap:wrap;gap:10px}
-.phone-big{font-size:clamp(1.05rem,3.6vw,1.25rem);padding:14px 20px;white-space:nowrap}
-.addr{display:flex;gap:14px;align-items:flex-start;font-size:.98rem}
-.addr svg{width:22px;height:22px;flex:none;margin-top:2px;color:var(--blue)}
+.plate-actions{display:flex;flex-wrap:wrap;gap:8px}
+.phone-big{font-size:clamp(1.05rem,3.6vw,1.25rem);padding:16px 20px;white-space:nowrap}
+.addr{display:flex;gap:12px;align-items:flex-start;font-size:.98rem}
+.addr svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--blue)}
 .addr strong{font-stretch:112%}
 
 /* technical plate */
 .plate{border:1px solid var(--ink);background:#fff;position:relative}
 .plate-head{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ink);padding:8px 12px;font-size:.75rem;font-weight:700;font-stretch:112%}
-.plate-body{padding:clamp(12px,2vw,22px)}
+.plate-body{padding:clamp(12px,2vw,24px)}
 .key-svg{width:100%;height:auto;display:block;overflow:visible}
 .key-svg .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .key-svg .thin{fill:none;stroke:var(--ink);stroke-width:1}
@@ -153,7 +154,7 @@ p{margin:0}
 .key-svg .lbl{font-family:"Archivo",sans-serif;font-size:21px;font-weight:700;font-stretch:112%;fill:var(--ink)}
 .key-svg .lbl-s{font-family:"Archivo",sans-serif;font-size:17px;font-weight:500;fill:var(--ink-2)}
 .key-svg .lbl-b{font-family:"Archivo",sans-serif;font-size:17px;font-weight:700;fill:var(--blue)}
-.plate-foot{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:end;border-top:1px solid var(--rule);padding:14px clamp(12px,2vw,22px)}
+.plate-foot{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:end;border-top:1px solid var(--rule);padding:16px clamp(12px,2vw,24px)}
 .plate-foot img{width:120px;height:160px;object-fit:cover;border:1px solid var(--ink)}
 @media (prefers-reduced-motion:no-preference){
   .draw .ln,.draw .thin{stroke-dasharray:var(--len,1200);stroke-dashoffset:var(--len,1200);animation:draw 1.6s var(--ease) forwards}
@@ -175,12 +176,12 @@ section.sec{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--ink)}
 /* services table */
 .svc{border-top:2px solid var(--ink)}
 .svc-row{
-  display:grid;grid-template-columns:64px 1fr;gap:6px 20px;padding:22px 0;border-bottom:1px solid var(--rule);
-  transition:background .25s var(--ease);
+  display:grid;grid-template-columns:64px 1fr;gap:4px 20px;padding:24px 0;border-bottom:1px solid var(--rule);
+  transition:background-color .25s var(--ease);
 }
-@media (min-width:760px){.svc-row{grid-template-columns:88px minmax(0,1.1fr) minmax(0,1.4fr) 150px;align-items:center;gap:28px;padding:22px 12px}}
+@media (min-width:760px){.svc-row{grid-template-columns:88px minmax(0,1.1fr) minmax(0,1.4fr) 150px;align-items:center;gap:28px;padding:24px 12px}}
 .svc-row:hover{background:#fff}
-.svc-ico{grid-row:span 3;width:64px;height:64px;color:var(--ink);transition:color .25s}
+.svc-ico{grid-row:span 3;width:64px;height:64px;color:var(--ink);transition:color .25s var(--ease)}
 @media (min-width:760px){.svc-ico{grid-row:auto;width:72px;height:72px}}
 .svc-row:hover .svc-ico{color:var(--blue)}
 .svc-ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -194,7 +195,7 @@ section.sec{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--ink)}
 .dept{list-style:none;margin:0;padding:0;columns:1;column-gap:48px}
 @media (min-width:640px){.dept{columns:2}}
 .dept li{break-inside:avoid;padding:16px 0;border-bottom:1px solid var(--rule)}
-.dept .row{display:flex;align-items:baseline;gap:10px}
+.dept .row{display:flex;align-items:baseline;gap:8px}
 .dept .row h3{white-space:nowrap}
 .dept .row i{flex:1;border-bottom:2px dotted var(--rule);transform:translateY(-4px)}
 .dept .row span{font-size:.82rem;font-weight:700;font-stretch:112%;color:var(--blue);white-space:nowrap}
@@ -204,21 +205,21 @@ section.sec{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--ink)}
 .ask .btn{border-color:var(--tab-ink);color:var(--tab-ink)}
 .ask .btn:hover{background:var(--tab-ink);color:var(--tab)}
 .brands{display:flex;flex-wrap:wrap;gap:8px}
-.brands span{border:1px solid var(--tab-ink);padding:4px 10px;font-size:.85rem;font-weight:700;font-stretch:112%}
+.brands span{border:1px solid var(--tab-ink);padding:4px 12px;font-size:.85rem;font-weight:700;font-stretch:112%}
 
 /* shop / figures */
 .shop{display:grid;gap:clamp(32px,5vw,56px)}
 @media (min-width:980px){.shop{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}}
-.shop-text{display:grid;gap:22px;max-width:var(--measure)}
+.shop-text{display:grid;gap:24px;max-width:var(--measure)}
 .shop-text p{color:var(--ink-2)}
 .shop-text p strong{color:var(--ink)}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
 .facts div{padding:16px 12px 16px 0;border-bottom:1px solid var(--rule)}
 .facts dt{font-size:.82rem;color:var(--ink-2)}
 .facts dd{margin:2px 0 0;font-weight:800;font-stretch:118%;font-size:1.35rem;line-height:1.15}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
-.figs figure{margin:0;display:grid;gap:10px}
-.figs .ph{border:1px solid var(--ink);background:#fff;padding:6px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.figs figure{margin:0;display:grid;gap:8px}
+.figs .ph{border:1px solid var(--ink);background:#fff;padding:8px}
 .figs img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .figs figure:nth-child(2){margin-top:clamp(24px,4vw,56px)}
 @media (max-width:560px){.figs{grid-template-columns:1fr 1fr}.figs figure:nth-child(3){grid-column:span 2;max-width:60%}.figs figure:nth-child(2){margin-top:28px}}
@@ -227,7 +228,7 @@ section.sec{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--ink)}
 .rev-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(32px,5vw,56px)}
 .score{display:flex;align-items:flex-end;gap:16px}
 .score b{font-size:clamp(4rem,9vw,7rem);font-weight:800;font-stretch:125%;line-height:.82;letter-spacing:-.04em;color:var(--blue)}
-.score .stars{display:flex;gap:3px;margin-bottom:6px}
+.score .stars{display:flex;gap:4px;margin-bottom:8px}
 .score .stars svg{width:20px;height:20px}
 .rev{display:grid;gap:0;border-top:2px solid var(--ink)}
 @media (min-width:760px){.rev{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}}
@@ -236,6 +237,8 @@ section.sec{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--ink)}
 .rev blockquote.big p{font-size:clamp(1.3rem,2vw,1.6rem);font-weight:650;line-height:1.3;font-stretch:106%}
 .rev cite{font-style:normal;font-size:.85rem;color:var(--ink-2)}
 .rev cite b{color:var(--ink);font-weight:700;font-stretch:112%}
+.rev .reply{font-size:.9rem;color:var(--ink-2);border:1px solid var(--rule);padding:8px 12px;max-width:52ch}
+.rev .reply b{display:block;color:var(--blue);font-weight:700;font-stretch:112%;font-size:.8rem}
 
 /* visit (blue plate) */
 .visit{background:var(--blue);color:#fff;border-top:0}
@@ -249,23 +252,25 @@ section.sec{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--ink)}
 .week tr.today th,.week tr.today td{color:var(--tab)}
 .week tr.today th::after{content:" · oggi";font-weight:500}
 .visit .status{margin-bottom:22px}
-.map{border:1px solid rgba(255,255,255,.5);background:var(--blue-deep);aspect-ratio:4/3;width:100%}
-.map iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(.25) contrast(1.05)}
-.visit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.addr-w{font-size:1.15rem;line-height:1.4;margin-top:18px}
+.map{position:relative;border:1px solid rgba(255,255,255,.5);background:var(--blue-deep);aspect-ratio:4/3;width:100%}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;filter:grayscale(.25) contrast(1.05)}
+.map-fallback{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:24px;color:var(--blue-ink)}
+.map-fallback strong{color:#fff;font-stretch:118%;font-size:1.3rem}
+.visit-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.addr-w{font-size:1.15rem;line-height:1.4;margin-top:16px}
 .addr-w strong{font-stretch:118%;font-weight:800;font-size:1.4rem;display:block}
 .addr-w span{color:var(--blue-ink)}
-.notes{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:8px;color:var(--blue-ink);font-size:.95rem}
-.notes li{display:flex;gap:10px;align-items:flex-start}
-.notes svg{width:18px;height:18px;flex:none;margin-top:3px;color:#fff}
+.notes{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:8px;color:var(--blue-ink);font-size:.95rem}
+.notes li{display:flex;gap:8px;align-items:flex-start}
+.notes svg{width:16px;height:16px;flex:none;margin-top:4px;color:#fff}
 
 /* request form */
 .req{display:grid;gap:clamp(32px,5vw,64px)}
 @media (min-width:980px){.req{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
-.form{display:grid;gap:18px;border:1px solid var(--ink);background:#fff;padding:clamp(20px,3vw,32px)}
-.f2{display:grid;gap:18px}
+.form{display:grid;gap:16px;border:1px solid var(--ink);background:#fff;padding:clamp(20px,3vw,32px)}
+.f2{display:grid;gap:16px}
 @media (min-width:640px){.f2{grid-template-columns:1fr 1fr}}
-label{display:grid;gap:6px;font-weight:700;font-stretch:112%;font-size:.92rem}
+label{display:grid;gap:8px;font-weight:700;font-stretch:112%;font-size:.92rem}
 input,select,textarea{
   font:inherit;font-weight:400;font-stretch:100%;color:var(--ink);background:var(--paper);
   border:1px solid var(--ink-2);border-radius:2px;padding:12px 12px;width:100%;caret-color:var(--blue);
@@ -282,19 +287,19 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
 .foot .wrap{display:grid;gap:32px}
 @media (min-width:900px){.foot .wrap{grid-template-columns:1.2fr 1fr 1fr}}
 .foot .logo-name,.foot .logo-name b{color:#fff}
-.foot h3{color:#fff;margin-bottom:10px;font-size:1rem}
+.foot h3{color:#fff;margin-bottom:8px;font-size:1rem}
 .foot a{color:#fff}
 .foot .small{grid-column:1/-1;border-top:1px solid #2E333A;padding-top:20px;font-size:.8rem;color:#8D949D}
 
 /* mobile action bar */
-.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--ink)}
-.mbar .btn{padding:13px 10px}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--ink)}
+.mbar .btn{padding:12px}
 .mbar .mstat{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;font-stretch:112%}
-.mbar .mstat i{width:9px;height:9px;border-radius:50%;background:var(--ink-2)}
+.mbar .mstat i{width:8px;height:8px;border-radius:50%;background:var(--ink-2)}
 .mbar .mstat[data-open="true"] i{background:var(--open)}
 .mbar .mstat[data-open="false"] i{background:var(--shut)}
 @media (min-width:900px){.mbar{display:none}}
-.toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;font-weight:600;z-index:50;transition:opacity .25s,transform .25s var(--ease);pointer-events:none}
+.toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 16px;font-weight:600;z-index:50;transition:opacity .25s,transform .25s var(--ease);pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
@@ -338,8 +343,8 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 class="display hero-h1">Ferramenta a Calolziocorte. Dal&nbsp;1983.</h1>
-        <p class="lede">Chiavi copiate sul momento, catene e coltelli affilati, elettroutensili riparati. Al banco c'è Michele, e il parcheggio è davanti alla porta.</p>
+        <h1 class="display hero-h1">Ferramenta e chiavi a Calolziocorte</h1>
+        <p class="lede">Chiavi copiate sul momento, catene e coltelli affilati, elettroutensili riparati. Al banco c'è Michele, e il parcheggio gratuito è davanti alla porta.</p>
 
         <div class="hours-plate" aria-labelledby="hero-status">
           <div class="status" id="hero-status" data-status>
@@ -361,7 +366,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
 
         <div class="addr">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <p><strong>Corso Europa 45, Calolziocorte (LC)</strong><br>Parcheggio riservato ai clienti davanti all'ingresso.</p>
+          <p><strong>Corso Europa 45, Calolziocorte (LC)</strong><br>Parcheggio gratuito riservato ai clienti, davanti all'ingresso</p>
         </div>
       </div>
 
@@ -437,19 +442,19 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
         <article class="svc-row" role="listitem">
           <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="44" rx="4"/><circle cx="32" cy="28" r="7"/><path d="M32 35v9"/><path d="M14 20h36"/></svg></div>
           <h3>Serrature e cilindri di sicurezza</h3>
-          <p>Cilindri europei, serrature e lucchetti: si sceglie la misura giusta al banco, con la chiave e il vecchio pezzo in mano.</p>
+          <p>Cilindri europei, serrature e lucchetti: si sceglie la misura giusta al banco, con la chiave e il vecchio pezzo in mano</p>
           <span class="svc-when">Consiglio al banco</span>
         </article>
         <article class="svc-row" role="listitem">
           <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 40c10-14 38-14 48 0"/><path d="M8 40c10 8 38 8 48 0"/><path d="M14 34l-3-5 6 1M24 30l-1-6 5 4M36 29l1-6 3 6M48 32l3-5 1 6"/><path d="M8 18l14 8M22 18l-14 8"/></svg></div>
           <h3>Affilatura catene, coltelli e forbici</h3>
-          <p>Catene per motosega, coltelli da cucina e forbici tornano a tagliare come nuovi.</p>
+          <p>Catene per motosega, coltelli da cucina e forbici tornano a tagliare come nuovi</p>
           <span class="svc-when">Su consegna</span>
         </article>
         <article class="svc-row" role="listitem">
           <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 20h30v14H10z"/><path d="M40 24h8l4 3-4 3h-8"/><path d="M52 27h6"/><path d="M18 34l-2 18h12l2-18"/><path d="M20 44h8"/></svg></div>
           <h3>Riparazione elettroutensili</h3>
-          <p>Trapani, avvitatori, smerigliatrici e demolitori, da cantiere e da hobby: diagnosi e ricambi.</p>
+          <p>Trapani, avvitatori, smerigliatrici e demolitori, da cantiere e da hobby: diagnosi e ricambi</p>
           <span class="svc-when">Su consegna</span>
         </article>
         <article class="svc-row" role="listitem">
@@ -466,22 +471,22 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
     <div class="wrap">
       <div class="sec-head">
         <h2 class="display" id="h-reparti">Indice dei reparti</h2>
-        <p class="lede">Migliaia di articoli, per chi lavora in cantiere e per chi sistema casa. Se un pezzo non c'è, si ordina.</p>
+        <p class="lede">Per chi lavora in cantiere e per chi sistema casa. Se un pezzo non c'è, si ordina.</p>
       </div>
       <div class="dept-wrap">
         <ul class="dept">
-          <li><div class="row"><h3>Utensileria</h3><i></i><span>al banco</span></div><p>Chiavi combinate, bussole, cacciaviti, pinze, martelli, valigette complete.</p></li>
+          <li><div class="row"><h3>Utensileria</h3><i></i><span>al banco</span></div><p>Chiavi combinate, bussole, cacciaviti, pinze, martelli, valigette complete</p></li>
           <li><div class="row"><h3>Bulloneria</h3><i></i><span>anche sfusa</span></div><p>Viti, bulloni, dadi, rondelle, barre filettate. Si prende il numero che serve.</p></li>
-          <li><div class="row"><h3>Ferramenta</h3><i></i><span>al banco</span></div><p>Cerniere, maniglie, staffe, catene, ganci e tutto il minuto per casa e officina.</p></li>
-          <li><div class="row"><h3>Fissaggio</h3><i></i><span>al banco</span></div><p>Tasselli per muro, cartongesso e legno, viti truciolari, ancoranti chimici.</p></li>
-          <li><div class="row"><h3>Chiavi e serrature</h3><i></i><span>servizio</span></div><p>Copie, cilindri, lucchetti, pile per telecomandi.</p></li>
-          <li><div class="row"><h3>Elettroutensili</h3><i></i><span>con assistenza</span></div><p>Trapani, avvitatori, smerigliatrici, con ricambi e riparazione in negozio.</p></li>
-          <li><div class="row"><h3>Misura</h3><i></i><span>al banco</span></div><p>Metri, livelle, misuratori laser per cantiere e posa.</p></li>
-          <li><div class="row"><h3>Lampadine</h3><i></i><span>al banco</span></div><p>Attacchi e misure diverse: porta quella vecchia e si trova l'uguale.</p></li>
+          <li><div class="row"><h3>Ferramenta</h3><i></i><span>al banco</span></div><p>Cerniere, maniglie, staffe, catene, ganci e tutto il minuto per casa e officina</p></li>
+          <li><div class="row"><h3>Fissaggio</h3><i></i><span>al banco</span></div><p>Tasselli per muro, cartongesso e legno, viti truciolari, ancoranti chimici</p></li>
+          <li><div class="row"><h3>Chiavi e serrature</h3><i></i><span>servizio</span></div><p>Copie, cilindri, lucchetti, pile per telecomandi</p></li>
+          <li><div class="row"><h3>Elettroutensili</h3><i></i><span>con assistenza</span></div><p>Trapani, avvitatori, smerigliatrici, con ricambi e riparazione in negozio</p></li>
+          <li><div class="row"><h3>Misura</h3><i></i><span>al banco</span></div><p>Metri, livelle, misuratori laser per cantiere e posa</p></li>
+          <li><div class="row"><h3>Lampadine</h3><i></i><span>al banco</span></div><p>Attacchi e misure diverse: porta quella vecchia e si trova l'uguale</p></li>
         </ul>
         <aside class="ask" aria-labelledby="h-ask">
           <h3 id="h-ask">Cerchi un pezzo preciso?</h3>
-          <p>Chiama prima di partire: Michele ti dice se c'è, o lo mette da parte.</p>
+          <p>Chiama prima di partire: Michele ti dice se c'è, o lo mette da parte</p>
           <div class="brands" aria-label="Marchi visti in negozio"><span>Beta Utensili</span><span>Maurer</span></div>
           <div class="plate-actions">
             <a class="btn" href="tel:+390341422461">Chiama 0341 422461</a>
@@ -496,27 +501,27 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
     <div class="wrap shop">
       <div class="shop-text">
         <h2 class="display" id="h-negozio">Il negozio in Corso Europa</h2>
-        <p>Dal 1983 CEB è la ferramenta di Calolziocorte per artigiani, muratori e chi fa da sé. <strong>Al banco c'è Michele Bonacina</strong>: chiedi, porta il pezzo vecchio, e si trova quello giusto senza perdere tempo.</p>
-        <p>Davanti all'ingresso c'è il parcheggio riservato ai clienti, comodo per caricare. Il negozio è accessibile in sedia a rotelle e si paga anche con carta e smartphone.</p>
+        <p>CEB è la ferramenta di Corso Europa a Calolziocorte, per artigiani, muratori e chi fa da sé. <strong>Al banco c'è Michele Bonacina</strong>: chiedi, porta il pezzo vecchio, e si trova quello giusto senza perdere tempo.</p>
+        <p>Davanti all'ingresso c'è il parcheggio gratuito riservato ai clienti, comodo per caricare. Ingresso e parcheggio sono accessibili in sedia a rotelle, e si paga con carta di credito, bancomat o smartphone.</p>
         <dl class="facts">
-          <div><dt>Aperto dal</dt><dd>1983</dd></div>
+          <div><dt>Consegna</dt><dd>A domicilio, in giornata</dd></div>
           <div><dt>Su Google</dt><dd>4,4 su 75 recensioni</dd></div>
-          <div><dt>Parcheggio</dt><dd>Riservato clienti</dd></div>
+          <div><dt>Parcheggio</dt><dd>Gratuito, per i clienti</dd></div>
           <div><dt>Pagamenti</dt><dd>Carte e NFC</dd></div>
         </dl>
       </div>
       <div class="figs">
         <figure>
           <div class="ph"><img src="assets/insegna-totem.jpg" width="306" height="407" loading="lazy" alt="Il totem dell'insegna CEB con la P del parcheggio riservato ai clienti e la scritta Ferramenta"></div>
-          <figcaption class="caption"><b>Fig. 2</b> L'insegna su Corso Europa e il parcheggio clienti.</figcaption>
+          <figcaption class="caption"><b>Fig. 2</b> L'insegna su Corso Europa e il parcheggio clienti</figcaption>
         </figure>
         <figure>
           <div class="ph"><img src="assets/banco-servizi.jpg" width="303" height="408" loading="lazy" alt="Il banco del negozio con gli espositori Maurer e i cartelli dei servizi: copie chiavi, copia chiavi auto e moto, affilatura"></div>
-          <figcaption class="caption"><b>Fig. 3</b> Il banco: copie chiavi, chiavi auto e moto, affilatura.</figcaption>
+          <figcaption class="caption"><b>Fig. 3</b> Il banco: copie chiavi, chiavi auto e moto, affilatura</figcaption>
         </figure>
         <figure>
           <div class="ph"><img src="assets/cartello-orari.jpg" width="315" height="417" loading="lazy" alt="Il cartello con gli orari di apertura: da lunedì a venerdì 7:30–12:00 e 13:45–17:45, sabato e domenica chiuso"></div>
-          <figcaption class="caption"><b>Fig. 4</b> Gli orari, come sulla porta.</figcaption>
+          <figcaption class="caption"><b>Fig. 4</b> Gli orari, come sulla porta</figcaption>
         </figure>
       </div>
     </div>
@@ -544,12 +549,12 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
       <div class="rev">
         <blockquote class="big"><p>«Per le chiavi non sono secondi a nessuno!»</p><cite><b>Fernanda</b> · Local Guide</cite></blockquote>
         <blockquote class="big"><p>«Dopo anni a Lecco ho finalmente trovato una ferramenta specializzata e ben fornita.»</p><cite><b>Enrix Lange</b> · Local Guide</cite></blockquote>
-        <blockquote><p>«Una delle ferramenta tra le più fornite in zona, con prodotti di qualità! Michele è in gamba! Ho visto ottime offerte su alcuni prodotti della Beta. Consigliato.»</p><cite><b>Luca Viganò</b> · Local Guide</cite></blockquote>
-        <blockquote><p>«Mi sono fatto sostituire le pile della chiave, titolare disponibilissimo, gentile ed efficace, più che onesto nel prezzo! Personale qualificato anche per riparazione elettroutensili da cantiere e non!»</p><cite><b>Michele Napolitano</b> · Local Guide</cite></blockquote>
-        <blockquote><p>«Ho comprato misuratori laser e livello elettronico. Marchi di qualità e prezzi concorrenziali. Michele sempre preparato, disponibile e gentile.»</p><cite><b>Ing. Luca Bruno</b> · Google</cite></blockquote>
-        <blockquote><p>«Vasta scelta di prodotti da ferramenta, professionali e non, per muratori, hobbistica ecc. Trapani, chiavi inglesi, cacciaviti, valigette complete e personale molto disponibile.»</p><cite><b>UT</b> · Local Guide</cite></blockquote>
-        <blockquote><p>«Ottima ferramenta con un servizio impeccabile di duplicazione chiavi. Massima cortesia.»</p><cite><b>Marco Schena</b> · Local Guide</cite></blockquote>
-        <blockquote><p>«Ferramenta ben fornita e proprietario gentile, comodo parcheggio!!!»</p><cite><b>Arturo Tentori</b> · Local Guide</cite></blockquote>
+        <blockquote><p>«Una delle ferramenta tra le più fornite in zona, con prodotti di qualità! Michele è in gamba! Ho visto ottime offerte su alcuni prodotti della Beta. Consigliato»</p><cite><b>Luca Viganò</b> · Local Guide</cite><p class="reply"><b>Risposta di Michele</b> Grazie Luca, quando hai bisogno ci siamo</p></blockquote>
+        <blockquote><p>«Mi sono fatto sostituire le pile della chiave, titolare disponibilissimo, gentile ed efficace, più che onesto nel prezzo. Finalmente una ferramenta assortita, con personale più che qualificato anche per riparazione elettroutensili da cantiere e non»</p><cite><b>Michele Napolitano</b> · Local Guide</cite></blockquote>
+        <blockquote><p>«Ho comprato misuratori laser e livello elettronico. Marchi di qualità e prezzi concorrenziali. Michele sempre preparato, disponibile e gentile. Mi sono trovato molto bene»</p><cite><b>Ing. Luca Bruno</b> · Google</cite><p class="reply"><b>Risposta di Michele</b> Grazie Ingegnere, sempre a disposizione</p></blockquote>
+        <blockquote><p>«Sempre ben forniti, competenti e alla mano. Ormai il mio posto fisso ogni volta che sto facendo qualche progetto in casa»</p><cite><b>Max Inve</b> · Local Guide</cite></blockquote>
+        <blockquote><p>«Ottima ferramenta con un servizio impeccabile di duplicazione chiavi. Massima cortesia»</p><cite><b>Marco Schena</b> · Local Guide</cite></blockquote>
+        <blockquote><p>«Ferramenta ben fornita e proprietario gentile, comodo parcheggio!!!»</p><cite><b>Arturo Tentori</b> · Local Guide</cite><p class="reply"><b>Risposta di Michele</b> Grazie Arturo, quando ha bisogno ci siamo!</p></blockquote>
       </div>
     </div>
   </section>
@@ -581,12 +586,14 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
           <button class="btn btn-line-paper" type="button" data-copy="Corso Europa 45, 23801 Calolziocorte (LC)">Copia indirizzo</button>
         </div>
         <ul class="notes">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Parcheggio riservato ai clienti davanti al negozio</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Accessibile in sedia a rotelle</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Parcheggio gratuito riservato ai clienti davanti al negozio</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Consegna a domicilio in giornata</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Ingresso e parcheggio accessibili in sedia a rotelle</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Nei giorni festivi chiama per conferma</li>
         </ul>
       </div>
       <div class="map">
+        <div class="map-fallback"><strong>Corso Europa 45, Calolziocorte</strong><a href="https://www.google.com/maps/search/?api=1&query=CEB+Ferramenta+Corso+Europa+45+Calolziocorte" target="_blank" rel="noopener">Apri la mappa in Google Maps</a></div>
         <iframe title="Mappa: CEB Ferramenta, Corso Europa 45, Calolziocorte" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
           src="https://maps.google.com/maps?q=Corso%20Europa%2045%2C%20Calolziocorte&z=16&output=embed"></iframe>
       </div>
@@ -640,7 +647,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
         <span class="logo-sq" aria-hidden="true"><span>C</span><span>E</span><span>B</span></span>
         <span class="logo-name"><b>Ferramenta</b>di Bonacina Michele</span>
       </a>
-      <p style="margin-top:16px;max-width:36ch">Utensileria, ferramenta, bulloneria, chiavi e lampadine a Calolziocorte dal 1983.</p>
+      <p style="margin-top:16px;max-width:36ch">Utensileria, ferramenta, bulloneria, chiavi e lampadine a Calolziocorte</p>
     </div>
     <div>
       <h3>Contatti</h3>
@@ -728,9 +735,9 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
       var el=f.elements[name],err=f.querySelector('[data-err="'+name+'"]');
       var bad=!test(el.value.trim()); el.setAttribute('aria-invalid',bad); err.textContent=bad?msg:''; if(bad&&ok){el.focus();ok=false}
     }
-    chk('nome',function(v){return v.length>1},'Scrivi il tuo nome.');
-    chk('tel',function(v){return v.replace(/\D/g,'').length>=6},'Serve un numero per richiamarti.');
-    chk('msg',function(v){return v.length>3},'Scrivi cosa ti serve.');
+    chk('nome',function(v){return v.length>1},'Scrivi il tuo nome');
+    chk('tel',function(v){return v.replace(/\D/g,'').length>=6},'Serve un numero per richiamarti');
+    chk('msg',function(v){return v.length>3},'Scrivi cosa ti serve');
     if(!ok) return;
     var tipo=f.elements.tipo.value;
     var body='Nome: '+f.elements.nome.value.trim()+'\nTelefono: '+f.elements.tel.value.trim()+'\nRichiesta: '+tipo+'\n\n'+f.elements.msg.value.trim();
