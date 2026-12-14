@@ -9,8 +9,10 @@ Nessun build, nessuna dipendenza: i file in `public/` sono il sito.
 public/
   index.html        contenuto e struttura della pagina
   404.html          pagina "non trovata"
+  privacy.html      informativa privacy e cookie
   css/style.css     tutti gli stili
-  js/main.js        stato aperto/chiuso in ora italiana, menu, modulo contatti
+  js/main.js        stato aperto/chiuso, modulo contatti, mappa dopo il clic
+  js/privacy.js     ritiro del consenso alla mappa
   assets/           foto del negozio (.webp)
   fonts/            font Archivo, servito in locale
   favicon.svg
@@ -45,9 +47,10 @@ Poi collega il dominio (es. ferramentaceb.it) dal pannello dell'hosting.
 
 ## Da sapere prima di andare online
 
-- **Privacy e cookie:** la mappa è un iframe di Google Maps, che imposta cookie di terze parti.
-  Serve un'informativa privacy e cookie (es. Iubenda) oppure sostituire la mappa con un link.
-  Il font è servito in locale, quindi non passa da Google.
+- **Privacy e cookie:** `privacy.html` contiene l'informativa. La mappa di Google Maps si carica solo
+  dopo il clic su "Mostra la mappa" (scelta ricordata nel browser, ritirabile dalla pagina privacy),
+  quindi non serve un banner cookie. Il font è servito in locale. Se aggiungi statistiche o altri
+  servizi esterni, aggiorna l'informativa. Il testo è una base: fallo verificare a un consulente.
 - **Modulo contatti:** non usa un server; apre il programma di posta del cliente con il testo pronto,
   indirizzato a cebdibonacina@gmail.com.
 - **Orari:** si modificano in `public/index.html` (tabelle) e in `public/js/main.js` (variabile `SLOTS`, minuti dalla mezzanotte).

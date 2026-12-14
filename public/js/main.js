@@ -72,4 +72,20 @@
     location.href='mailto:cebdibonacina@gmail.com?subject='+encodeURIComponent('Richiesta dal sito: '+tipo)+'&body='+encodeURIComponent(body);
     say('Email pronta nel tuo programma di posta');
   });
+
+  // Mappa Google: si carica solo dopo il clic (niente cookie di terze parti prima del consenso)
+  var map=document.querySelector('[data-map]');
+  function loadMap(){
+    if(!map||map.querySelector('iframe')) return;
+    var f=document.createElement('iframe');
+    f.title='Mappa: CEB Ferramenta, Corso Europa 45, Calolziocorte';
+    f.referrerPolicy='no-referrer-when-downgrade';
+    f.src='https://maps.google.com/maps?q=Corso%20Europa%2045%2C%20Calolziocorte&z=16&output=embed';
+    map.appendChild(f);
+    try{localStorage.setItem('ceb-map','1')}catch(e){}
+  }
+  if(map){
+    map.querySelector('[data-map-load]').addEventListener('click',loadMap);
+    try{if(localStorage.getItem('ceb-map')==='1') loadMap()}catch(e){}
+  }
 })();

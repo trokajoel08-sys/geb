@@ -240,6 +240,12 @@ section.sec{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--ink)}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;filter:grayscale(.25) contrast(1.05)}
 .map-fallback{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:24px;color:var(--blue-ink)}
 .map-fallback strong{color:#fff;font-stretch:118%;font-size:1.3rem}
+.map-fallback p{margin:0;max-width:36ch;justify-self:center;font-size:.95rem}
+.map-fallback .btn{justify-self:center}
+.map-alt{font-size:.9rem}
+.map-alt a{color:#fff}
+.form-privacy{margin:0;font-size:.85rem;color:var(--ink-2)}
+.form-privacy a{color:var(--blue)}
 .visit-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .visit-actions .btn{padding-inline:16px}
 .copy-link{background:none;border:0;padding:8px 4px;color:#fff;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -312,3 +318,21 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
 .nf{min-height:100vh;display:grid;align-content:center}
 .nf .lede{margin-top:16px}
 .nf-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+
+/* privacy */
+.legal .display{margin-top:8px}
+.legal .lede{margin-top:16px}
+.legal-back a{font-weight:600;color:var(--blue)}
+.legal-date{margin-top:8px;font-size:.9rem;color:var(--ink-2)}
+.prose{max-width:var(--measure);margin-top:clamp(32px,4vw,48px)}
+.prose h2{font-size:1.4rem;font-stretch:118%;font-weight:800;margin:40px 0 12px;padding-top:16px;border-top:2px solid var(--ink)}
+.prose h2:first-child{margin-top:0}
+.prose h3{font-size:1.05rem;font-weight:700;margin:20px 0 8px}
+.prose p,.prose li{color:var(--ink-2)}
+.prose p{margin:0 0 12px}
+.prose ul{margin:0 0 12px;padding-left:20px;display:grid;gap:8px}
+.prose strong{color:var(--ink)}
+.prose a{color:var(--blue)}
+.legal-note{display:inline-block;margin-left:8px;font-size:.9rem;color:var(--ink-2)}
+main.legal{padding:clamp(32px,5vw,72px) 0 clamp(56px,7vw,96px)}
+main.nf{padding:56px 0}
