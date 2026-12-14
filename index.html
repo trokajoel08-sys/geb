@@ -21,7 +21,10 @@
     {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:30", "closes": "12:00"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "13:45", "closes": "17:45"}
   ],
-  "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.4", "reviewCount": "75"}
+  "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.4", "reviewCount": "75"},
+  "foundingDate": "1983",
+  "vatID": "IT01476750169",
+  "brand": ["Securemme","Rielda","Gedore","Beta","Makita","Fischer","Bossong","Sicutool","Maurer"]
 }
 </script>
 <style>
@@ -215,8 +218,15 @@ section.sec{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--ink)}
 .btn-ink{background:var(--tab-ink);border-color:var(--tab-ink);color:#fff;justify-self:start}
 .btn-ink:hover{background:#000;border-color:#000;color:#fff}
 .ask-link{font-weight:700;font-stretch:112%;justify-self:start}
-.brands-note{margin-top:16px;font-size:.92rem;color:var(--ink-2)}
-.brands-note b{color:var(--ink);font-stretch:112%}
+.brands{margin-top:clamp(40px,5vw,56px)}
+.brands h3{font-size:1.4rem;font-stretch:118%;font-weight:750;margin-bottom:16px}
+.brands ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+@media (min-width:640px){.brands ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1040px){.brands ul{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.brands li{display:grid;gap:4px;padding:16px 16px 16px 0;border-bottom:1px solid var(--rule)}
+.brands li b{font-size:1.25rem;font-weight:800;font-stretch:125%;letter-spacing:-.01em}
+.brands li span{font-size:.85rem;color:var(--ink-2)}
+.brands li.conc span{color:var(--blue);font-weight:600}
 
 /* shop / figures */
 .shop{display:grid;gap:clamp(32px,5vw,56px)}
@@ -370,7 +380,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 class="display hero-h1">Ferramenta e chiavi a Calolziocorte</h1>
-        <p class="lede">Chiavi copiate sul momento, catene e coltelli affilati, elettroutensili riparati. Al banco c'è Michele, e il parcheggio gratuito è davanti alla porta.</p>
+        <p class="lede">Dal 1983 in Corso Europa. Chiavi copiate sul momento, anche per porte blindate e auto; catene per motosega, coltelli e forbici affilati. Al banco c'è Michele, e il parcheggio interno è riservato ai clienti.</p>
 
         <div class="hours-plate" aria-labelledby="hero-status">
           <div class="status" id="hero-status" data-status>
@@ -396,7 +406,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
 
         <div class="addr">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-          <p><strong>Corso Europa 45, Calolziocorte (LC)</strong><br>Parcheggio gratuito riservato ai clienti, davanti all'ingresso</p>
+          <p><strong>Corso Europa 45, Calolziocorte (LC)</strong><br>Parcheggio interno gratuito, riservato ai clienti</p>
         </div>
       </div>
 
@@ -460,25 +470,25 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
         <article class="svc-row" role="listitem">
           <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></div>
           <h3>Copia chiavi</h3>
-          <p>Chiavi di casa, porte blindate, lucchetti e cilindri europei. Copiate sul momento con macchine di precisione.</p>
+          <p>Chiavi semplici e per porte blindate, lucchetti e cilindri europei, copiate sul momento. Concessionari autorizzati Securemme e Rielda.</p>
           <span class="svc-when">Sul momento</span>
         </article>
         <article class="svc-row" role="listitem">
           <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></div>
-          <h3>Chiavi auto e moto, pile dei telecomandi</h3>
-          <p>Copia di chiavi auto e moto. Cambio della pila a bottone di chiavi, telecomandi del cancello e allarmi, con prova di funzionamento.</p>
+          <h3>Chiavi auto, pile dei telecomandi</h3>
+          <p>Duplicazione di chiavi auto. Cambio della pila a bottone di chiavi, telecomandi del cancello e allarmi, con prova di funzionamento.</p>
           <span class="svc-when">Sul momento</span>
         </article>
         <article class="svc-row" role="listitem">
           <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg></div>
           <h3>Serrature e cilindri di sicurezza</h3>
-          <p>Cilindri europei, serrature e lucchetti: si sceglie la misura giusta al banco, con la chiave e il vecchio pezzo in mano</p>
+          <p>Serrature, cilindri e lucchetti Securemme e Rielda: si sceglie la misura giusta al banco, con la chiave e il vecchio pezzo in mano</p>
           <span class="svc-when">Consiglio al banco</span>
         </article>
         <article class="svc-row" role="listitem">
           <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></div>
           <h3>Affilatura catene, coltelli e forbici</h3>
-          <p>Catene per motosega, coltelli da cucina e forbici tornano a tagliare come nuovi</p>
+          <p>Lame e catene per motosega, coltelli e forbici tornano a tagliare come nuovi</p>
           <span class="svc-when">Su consegna</span>
         </article>
         <article class="svc-row" role="listitem">
@@ -505,12 +515,14 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
       </div>
       <div class="dept-wrap">
         <ul class="dept">
-          <li><div class="row"><h3>Utensileria</h3><i></i><span>al banco</span></div><p>Chiavi combinate, bussole, cacciaviti, pinze, martelli, valigette complete</p></li>
-          <li><div class="row"><h3>Bulloneria</h3><i></i><span>anche sfusa</span></div><p>Viti, bulloni, dadi, rondelle, barre filettate. Si prende il numero che serve.</p></li>
-          <li><div class="row"><h3>Ferramenta</h3><i></i><span>al banco</span></div><p>Cerniere, maniglie, staffe, catene, ganci e tutto il minuto per casa e officina</p></li>
-          <li><div class="row"><h3>Fissaggio</h3><i></i><span>al banco</span></div><p>Tasselli per muro, cartongesso e legno, viti truciolari, ancoranti chimici</p></li>
-          <li><div class="row"><h3>Chiavi e serrature</h3><i></i><span>servizio</span></div><p>Copie, cilindri, lucchetti, pile per telecomandi</p></li>
-          <li><div class="row"><h3>Elettroutensili</h3><i></i><span>con assistenza</span></div><p>Trapani, avvitatori, smerigliatrici, con ricambi e riparazione in negozio</p></li>
+          <li><div class="row"><h3>Utensileria</h3><i></i><span>al banco</span></div><p>Utensili manuali e da taglio Beta, Gedore e Sicutool, valigette complete</p></li>
+          <li><div class="row"><h3>Elettroutensili</h3><i></i><span>con assistenza</span></div><p>Trapani e utensili elettrici Makita, con ricambi e riparazione in negozio</p></li>
+          <li><div class="row"><h3>Bulloneria</h3><i></i><span>anche sfusa</span></div><p>Viti autoperforanti, ad alta resistenza e in acciaio inox, bulloni, dadi, rondelle</p></li>
+          <li><div class="row"><h3>Fissaggio</h3><i></i><span>al banco</span></div><p>Tasselli Fischer e Bossong, rivetti e ancoranti per muro, cartongesso e legno</p></li>
+          <li><div class="row"><h3>Dischi e frese</h3><i></i><span>al banco</span></div><p>Dischi da taglio e da mola, frese a tazza</p></li>
+          <li><div class="row"><h3>Chiavi e serrature</h3><i></i><span>autorizzati</span></div><p>Serrature e lucchetti Securemme e Rielda, copie e cilindri</p></li>
+          <li><div class="row"><h3>Idraulica ed elettrico</h3><i></i><span>al banco</span></div><p>Materiale idraulico ed elettrico per riparazioni e impianti</p></li>
+          <li><div class="row"><h3>Minuteria metallica</h3><i></i><span>al banco</span></div><p>Cerniere, staffe, ganci, catene e tutto il minuto per casa e officina</p></li>
           <li><div class="row"><h3>Misura</h3><i></i><span>al banco</span></div><p>Metri, livelle, misuratori laser per cantiere e posa</p></li>
           <li><div class="row"><h3>Lampadine</h3><i></i><span>al banco</span></div><p>Attacchi e misure diverse: porta quella vecchia e si trova l'uguale</p></li>
         </ul>
@@ -521,7 +533,10 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
           <a class="ask-link" href="#richiesta">Oppure scrivi una richiesta</a>
         </aside>
       </div>
-      <p class="brands-note">Marchi visti in negozio: <b>Beta Utensili</b>, <b>Maurer</b></p>
+      <div class="brands" aria-labelledby="h-brands">
+        <h3 id="h-brands">Marchi al banco</h3>
+        <ul><li class="conc"><b>Securemme</b><span>Concessionario autorizzato</span></li><li class="conc"><b>Rielda</b><span>Concessionario autorizzato</span></li><li class="conc"><b>Gedore</b><span>Concessionario autorizzato</span></li><li><b>Beta</b><span>Utensileria</span></li><li><b>Makita</b><span>Elettroutensili</span></li><li><b>Fischer</b><span>Fissaggio</span></li><li><b>Bossong</b><span>Fissaggio</span></li><li><b>Sicutool</b><span>Utensili da taglio</span></li><li><b>Maurer</b><span>Ferramenta</span></li></ul>
+      </div>
     </div>
   </section>
 
@@ -529,12 +544,14 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
     <div class="wrap shop">
       <div class="shop-text">
         <h2 class="display" id="h-negozio">Il negozio in Corso Europa</h2>
-        <p>CEB è la ferramenta di Corso Europa a Calolziocorte, per artigiani, muratori e chi fa da sé. <strong>Al banco c'è Michele Bonacina</strong>: chiedi, porta il pezzo vecchio, e si trova quello giusto senza perdere tempo.</p>
-        <p>Davanti all'ingresso c'è il parcheggio gratuito riservato ai clienti, comodo per caricare. Ingresso e parcheggio sono accessibili in sedia a rotelle, e si paga con carta di credito, bancomat o smartphone.</p>
+        <p>Dal 1983 CEB è la ferramenta di Corso Europa a Calolziocorte, per artigiani, muratori e chi fa da sé. <strong>Al banco c'è Michele Bonacina</strong>: chiedi, porta il pezzo vecchio, e si trova quello giusto senza perdere tempo.</p>
+        <p>Il negozio ha un parcheggio interno gratuito riservato ai clienti, comodo per caricare. Ingresso e parcheggio sono accessibili in sedia a rotelle, e si paga con carta di credito, bancomat o smartphone.</p>
         <dl class="facts">
-          <div><dt>Consegna</dt><dd>A domicilio, in giornata</dd></div>
+          <div><dt>In attività dal</dt><dd>1983</dd></div>
           <div><dt>Su Google</dt><dd>4,4 su 75 recensioni</dd></div>
-          <div><dt>Parcheggio</dt><dd>Gratuito, per i clienti</dd></div>
+          <div><dt>Concessionario</dt><dd>Securemme, Rielda, Gedore</dd></div>
+          <div><dt>Consegna</dt><dd>A domicilio, in giornata</dd></div>
+          <div><dt>Parcheggio</dt><dd>Interno, per i clienti</dd></div>
           <div><dt>Pagamenti</dt><dd>Carte e NFC</dd></div>
         </dl>
       </div>
@@ -664,7 +681,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
           <button class="btn btn-line-paper" type="button" data-copy="Corso Europa 45, 23801 Calolziocorte (LC)">Copia indirizzo</button>
         </div>
         <ul class="notes">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Parcheggio gratuito riservato ai clienti davanti al negozio</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Parcheggio interno gratuito riservato ai clienti</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Consegna a domicilio in giornata</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Ingresso e parcheggio accessibili in sedia a rotelle</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Nei giorni festivi chiama per conferma</li>
@@ -730,7 +747,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
         <span class="logo-sq" aria-hidden="true"><span>C</span><span>E</span><span>B</span></span>
         <span class="logo-name"><b>Ferramenta</b>di Bonacina Michele</span>
       </a>
-      <p style="margin-top:16px;max-width:36ch">Utensileria, ferramenta, bulloneria, chiavi e lampadine a Calolziocorte</p>
+      <p style="margin-top:16px;max-width:36ch">Utensileria, ferramenta, bulloneria, chiavi e lampadine a Calolziocorte dal 1983</p>
     </div>
     <div>
       <h3>Contatti</h3>
@@ -742,7 +759,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
       <h3>Orari</h3>
       <p>Lunedì–venerdì<br>7:30–12:00 · 13:45–17:45<br>Sabato e domenica chiuso</p>
     </div>
-    <p class="small">© <span data-year>2026</span> CEB di Bonacina Michele · Calolziocorte (LC)</p>
+    <p class="small">© <span data-year>2026</span> CEB di Bonacina Michele · Corso Europa 45, 23801 Calolziocorte (LC) · P. IVA 01476750169</p>
   </div>
 </footer>
 
