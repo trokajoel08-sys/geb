@@ -242,19 +242,15 @@ section.sec{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--ink)}
 .score b{font-size:clamp(4rem,9vw,7rem);font-weight:800;font-stretch:125%;line-height:.82;letter-spacing:-.04em;color:var(--blue)}
 .score .stars{display:flex;gap:4px;margin-bottom:8px}
 .score .stars svg{width:20px;height:20px}
-.rev-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.rev-filter button{font:inherit;font-size:.92rem;font-weight:600;font-stretch:106%;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--ink-2);border-radius:2px;padding:8px 12px;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
-.rev-filter button span{color:var(--ink-2);font-weight:500;margin-left:4px}
-.rev-filter button:hover{border-color:var(--ink)}
-.rev-filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.rev-filter button[aria-pressed="true"] span{color:#C8CDD4}
-.rev-note{font-size:.85rem;color:var(--ink-2);margin-bottom:24px}
 .rev-grid{display:grid;gap:16px}
 @media (min-width:680px){.rev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1040px){.rev-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .rc{display:flex;flex-direction:column;gap:16px;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:24px}
 .rc[hidden]{display:none}
-.rc-tag{align-self:flex-start;font-size:.8rem;font-weight:600;font-stretch:106%;color:var(--blue-deep);background:#E8EFF8;border-radius:2px;padding:4px 8px}
+.rc-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rc-stars{display:flex;gap:2px}
+.rc-stars svg{width:16px;height:16px;fill:var(--blue)}
+.rc-tag{font-size:.8rem;font-weight:600;font-stretch:106%;color:var(--blue-deep);background:#E8EFF8;border-radius:2px;padding:4px 8px}
 .rc blockquote{margin:0}
 .rc blockquote p{font-size:1.02rem;line-height:1.55}
 .rc-reply{background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:12px;font-size:.9rem;color:var(--ink-2)}
@@ -578,80 +574,60 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
           </div>
         </div>
       </div>
-      <div class="rev-filter" role="group" aria-label="Filtra le recensioni"><button type="button" aria-pressed="true" data-f="all">Tutte <span>12</span></button><button type="button" aria-pressed="false" data-f="chiavi">Chiavi e servizi <span>3</span></button><button type="button" aria-pressed="false" data-f="assortimento">Assortimento <span>4</span></button><button type="button" aria-pressed="false" data-f="consigli">Consigli e prezzi <span>4</span></button><button type="button" aria-pressed="false" data-f="parcheggio">Parcheggio <span>1</span></button></div>
-      <p class="rev-note">Dalle più recenti · recensioni scelte da Google Maps</p>
-      <div class="rev-grid">
+            <div class="rev-grid">
           <article class="rc" data-cat="parcheggio">
-            <span class="rc-tag">Parcheggio</span>
+            <div class="rc-head"><span class="rc-stars" role="img" aria-label="5 stelle su 5"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><span class="rc-tag">Parcheggio</span></div>
             <blockquote><p>«Buonasera, ferramenta ben fornita e proprietario gentile, comodo parcheggio!!!»</p></blockquote>
             <div class="rc-reply"><b>Risposta di Michele</b>Grazie Arturo, quando ha bisogno ci siamo!</div>
             <footer><b>Arturo Tentori</b><span>Local Guide · novembre 2026</span></footer>
           </article>
           <article class="rc" data-cat="assortimento">
-            <span class="rc-tag">Assortimento</span>
+            <div class="rc-head"><span class="rc-stars" role="img" aria-label="5 stelle su 5"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><span class="rc-tag">Assortimento</span></div>
             <blockquote><p>«Una delle ferramenta tra le più fornite in zona, con prodotti di qualità! Michele è in gamba! Ho visto ottime offerte su alcuni prodotti della Beta. Consigliato»</p></blockquote>
             <div class="rc-reply"><b>Risposta di Michele</b>Grazie Luca, quando hai bisogno ci siamo</div>
             <footer><b>Luca Viganò</b><span>Local Guide · luglio 2026</span></footer>
           </article>
           <article class="rc" data-cat="consigli">
-            <span class="rc-tag">Consigli e prezzi</span>
+            <div class="rc-head"><span class="rc-stars" role="img" aria-label="5 stelle su 5"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><span class="rc-tag">Consigli e prezzi</span></div>
             <blockquote><p>«Altamente raccomandato. Sono sempre soddisfatto quando vado da loro; ricevo tutto l'aiuto e i suggerimenti di cui ho bisogno»</p></blockquote>
             <div class="rc-reply"><b>Risposta di Michele</b>Grazie Mario, sempre a disposizione</div>
             <footer><b>Mario G.S</b><span>Google · febbraio 2026</span></footer>
           </article>
           <article class="rc" data-cat="consigli">
-            <span class="rc-tag">Consigli e prezzi</span>
+            <div class="rc-head"><span class="rc-stars" role="img" aria-label="5 stelle su 5"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><span class="rc-tag">Consigli e prezzi</span></div>
             <blockquote><p>«Ferramenta molto ben rifornita, gentile, veloce ed economica»</p></blockquote>
             <div class="rc-reply"><b>Risposta di Michele</b>Grazie Norman, quando ha bisogno ci siamo!!</div>
             <footer><b>Norman Biacchi</b><span>Local Guide · febbraio 2026</span></footer>
           </article>
           <article class="rc" data-cat="consigli">
-            <span class="rc-tag">Consigli e prezzi</span>
+            <div class="rc-head"><span class="rc-stars" role="img" aria-label="5 stelle su 5"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><span class="rc-tag">Consigli e prezzi</span></div>
             <blockquote><p>«Disponibilità e competenza al servizio del cliente»</p></blockquote>
             <div class="rc-reply"><b>Risposta di Michele</b>Grazie mille!!! Sempre a disposizione</div>
             <footer><b>Luca Mazzoleni</b><span>Local Guide · gennaio 2026</span></footer>
           </article>
           <article class="rc" data-cat="assortimento">
-            <span class="rc-tag">Assortimento</span>
+            <div class="rc-head"><span class="rc-stars" role="img" aria-label="5 stelle su 5"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><span class="rc-tag">Assortimento</span></div>
             <blockquote><p>«Ho comprato misuratori laser e livello elettronico. Marchi di qualità e prezzi concorrenziali. Michele sempre preparato, disponibile e gentile. Mi sono trovato molto bene. Grazie!»</p></blockquote>
             <div class="rc-reply"><b>Risposta di Michele</b>Grazie Ingegnere, sempre a disposizione</div>
             <footer><b>Ing. Luca Bruno</b><span>Google · 2025</span></footer>
           </article>
           <article class="rc" data-cat="chiavi">
-            <span class="rc-tag">Chiavi e servizi</span>
+            <div class="rc-head"><span class="rc-stars" role="img" aria-label="5 stelle su 5"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><span class="rc-tag">Chiavi e servizi</span></div>
             <blockquote><p>«Mi sono fatto sostituire le pile della chiave, titolare disponibilissimo, gentile ed efficace, più che onesto nel prezzo. Finalmente una ferramenta assortita, con personale più che qualificato anche per riparazione elettroutensili da cantiere e non»</p></blockquote>
             
             <footer><b>Michele Napolitano</b><span>Local Guide · 2025</span></footer>
           </article>
           <article class="rc" data-cat="chiavi">
-            <span class="rc-tag">Chiavi e servizi</span>
+            <div class="rc-head"><span class="rc-stars" role="img" aria-label="5 stelle su 5"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><span class="rc-tag">Chiavi e servizi</span></div>
             <blockquote><p>«Ottima ferramenta con un servizio impeccabile di duplicazione chiavi. Massima cortesia»</p></blockquote>
             
             <footer><b>Marco Schena</b><span>Local Guide · 2025</span></footer>
           </article>
           <article class="rc" data-cat="consigli">
-            <span class="rc-tag">Consigli e prezzi</span>
+            <div class="rc-head"><span class="rc-stars" role="img" aria-label="5 stelle su 5"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><span class="rc-tag">Consigli e prezzi</span></div>
             <blockquote><p>«Sempre ben forniti, competenti e alla mano. Ormai il mio posto fisso ogni volta che sto facendo qualche progetto in casa»</p></blockquote>
             
             <footer><b>Max Inve</b><span>Local Guide · 2025</span></footer>
-          </article>
-          <article class="rc" data-cat="assortimento">
-            <span class="rc-tag">Assortimento</span>
-            <blockquote><p>«Una ferramenta con tanta merce ad altissima qualità»</p></blockquote>
-            
-            <footer><b>Maria Adele Riva</b><span>Local Guide · 2025</span></footer>
-          </article>
-          <article class="rc" data-cat="assortimento">
-            <span class="rc-tag">Assortimento</span>
-            <blockquote><p>«Dopo anni a Lecco ho finalmente trovato una ferramenta specializzata e ben fornita. Personale professionale e super disponibile»</p></blockquote>
-            
-            <footer><b>Enrix Lange</b><span>Local Guide · 2024</span></footer>
-          </article>
-          <article class="rc" data-cat="chiavi">
-            <span class="rc-tag">Chiavi e servizi</span>
-            <blockquote><p>«Per le chiavi non sono secondi a nessuno!»</p></blockquote>
-            
-            <footer><b>Fernanda</b><span>Local Guide · 2020</span></footer>
           </article>
       </div>
     </div>
@@ -823,14 +799,6 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--shut
     es.forEach(function(e){ if(e.isIntersecting){ tabs.forEach(function(t){t.setAttribute('aria-current',t.dataset.tab===e.target.id?'true':'false')}); } });
   },{rootMargin:'-45% 0px -50% 0px'});
   ['servizi','reparti','negozio','recensioni','orari','richiesta'].forEach(function(id){obs.observe(document.getElementById(id))});
-
-  // Filtro recensioni
-  var fb=document.querySelectorAll('.rev-filter button');
-  fb.forEach(function(b){b.addEventListener('click',function(){
-    var f=b.dataset.f;
-    fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-    document.querySelectorAll('.rc').forEach(function(c){c.hidden=!(f==='all'||c.dataset.cat===f)});
-  })});
 
   // Toast
   var toast=document.getElementById('toast'),tt;
